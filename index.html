@@ -740,11 +740,11 @@
                 </svg>
               </button>
 
-              <button onclick="toggleAutoPlay()" id="btn-autoplay" class="flex-1 py-2.5 px-4 rounded-xl bg-pool-aqua hover:bg-[#009aa3] text-pool-deep font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow">
-                <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <button onclick="toggleAutoPlay()" id="btn-autoplay" class="flex-1 py-2.5 px-3.5 rounded-xl bg-pool-aqua hover:bg-[#009aa3] text-pool-deep font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow">
+                <svg id="icon-play" class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
                 </svg>
-                <span id="label-autoplay">Reproducir Guía</span>
+                <span id="label-autoplay">Reproducir todo</span>
               </button>
 
               <button onclick="nextStep()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Siguiente paso">
@@ -753,6 +753,27 @@
                 </svg>
               </button>
             </div>
+
+            <!-- Interruptor de Reproducción Continua (todos los pasos sin pausas) -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+              <label for="toggle-continuous-mode" class="flex items-center gap-2 cursor-pointer select-none text-[11px] font-semibold text-slate-100">
+                <input id="toggle-continuous-mode" type="checkbox" checked onchange="onContinuousModeToggle()" class="w-4 h-4 rounded accent-pool-aqua cursor-pointer" />
+                <span>Reproducción continua (todos los pasos)</span>
+              </label>
+              <button onclick="startContinuousFromBeginning()" type="button" title="Reproducir todos los pasos desde el Paso 1 sin pausas" class="px-2 py-1 rounded-lg bg-pool-gold/20 hover:bg-pool-gold/30 text-pool-gold text-[10px] font-extrabold transition shrink-0">
+                Desde Paso 1
+              </button>
+            </div>
+
+            <!-- Indicador Visual de Progreso Continuo -->
+            <div id="continuous-status-banner" class="hidden px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold flex items-center justify-between gap-2">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="continuous-status-text">Modo continuo activo · Paso 1 de 8</span>
+              </span>
+              <button onclick="stopAutoPlay(); stopSpeech();" type="button" class="text-[10px] underline text-white hover:text-pool-aqua">Detener</button>
+            </div>
+
             <!-- Barra de progreso -->
             <div class="w-full bg-white/15 h-1.5 rounded-full overflow-hidden">
               <div id="tut-progress-bar" class="bg-pool-aqua h-full transition-all duration-300" style="width: 12.5%"></div>
@@ -773,51 +794,63 @@
                   Alta gratuita ($0) para propietarios e inquilinos anuales registrados.
                 </p>
               </div>
-              <span id="tut-step-counter" class="px-3.5 py-1.5 rounded-xl bg-pool-deep text-white text-xs font-extrabold shrink-0">
-                Paso 1 de 8
-              </span>
-            </div>
-
-            <!-- Subtítulo / Narración destacada del paso activo + Control de Parlante y Selector de Voz -->
-            <div class="my-5 p-4 sm:p-5 rounded-2xl bg-pool-light/60 border border-pool-aqua/40 shadow-sm flex flex-col gap-3">
-              <div class="flex items-start gap-3.5">
-                <button onclick="toggleAudioNarration()" id="btn-speaker" type="button" title="Activar o silenciar narración de audio en español" aria-label="Control de audio y parlante" class="w-11 h-11 rounded-xl bg-pool-teal hover:bg-pool-deep text-white flex items-center justify-center shrink-0 mt-0.5 shadow transition transform active:scale-95">
-                  <svg id="speaker-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="startContinuousFromBeginning()" id="btn-play-all-right" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-pool-teal hover:bg-pool-deep text-white text-xs font-extrabold shadow-sm transition">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
                   </svg>
-                  <svg id="speaker-icon-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l-2-2m-2 2l-2-2m2 2l2 2" />
-                  </svg>
+                  <span id="label-play-all-right">Reproducir todo sin pausas</span>
                 </button>
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <p class="text-[11px] font-bold uppercase tracking-wider text-pool-teal">Explicación del Paso Activo</p>
-                      <button onclick="toggleAudioNarration()" id="audio-status-badge" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">
-                        <span id="audio-wave-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                        <span id="audio-status-text">Voz activa</span>
-                      </button>
-                    </div>
-                    <!-- Selector discreto de voz natural -->
-                    <div class="flex items-center gap-1.5">
-                      <label for="voice-select" class="text-[10px] font-bold uppercase text-slate-500">Voz:</label>
-                      <select id="voice-select" onchange="onVoiceChange()" class="max-w-[180px] truncate rounded-lg border border-pool-aqua/40 bg-white/90 px-2 py-1 text-[11px] font-semibold text-pool-deep focus:outline-none focus:ring-1 focus:ring-pool-teal">
-                        <option value="">Automática (Español Natural)</option>
-                      </select>
-                    </div>
-                  </div>
-                  <p id="tut-narration" class="text-sm sm:text-base font-semibold text-pool-deep mt-2 leading-relaxed">
-                    Para comenzar, abrimos la aplicación Open Key en nuestro celular. En la pantalla principal, tocamos el ícono "Deportes y Actividades".
-                  </p>
-                </div>
+                <span id="tut-step-counter" class="px-3.5 py-1.5 rounded-xl bg-pool-deep text-white text-xs font-extrabold">
+                  Paso 1 de 8
+                </span>
               </div>
             </div>
 
-            <!-- Lista de pasos -->
-            <div class="space-y-2">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Todos los Pasos de este Tutorial</p>
-              <div id="tut-steps-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
-                <!-- Generado dinámicamente por JS -->
+            <!-- Tarjeta de Explicación del Paso Activo con Parlante y Selector de Voz Natural -->
+            <div class="my-4 p-4 sm:p-5 rounded-2xl bg-pool-sand border border-pool-teal/30 shadow-sm space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-pool-teal">Explicación del Paso Activo</span>
+                  <span id="audio-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">
+                    <span id="audio-wave-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    <span id="audio-status-text">Voz activa</span>
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <select id="voice-selector" onchange="onVoiceChange()" aria-label="Seleccionar voz" title="Cambiar voz de narración" class="max-w-[165px] truncate rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-pool-teal">
+                    <option value="">Voz natural (Auto)</option>
+                  </select>
+
+                  <button type="button" id="btn-speaker" onclick="toggleAudioNarration()" title="Activar o silenciar voz explicativa" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pool-teal hover:bg-pool-deep text-white text-xs font-bold shadow-sm transition">
+                    <svg id="speaker-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="speaker-icon-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                    <span class="hidden sm:inline">Audio</span>
+                  </button>
+                </div>
+              </div>
+
+              <p id="tut-narration" class="text-sm sm:text-[15px] text-pool-deep font-medium leading-relaxed">
+                Para comenzar, abrimos la aplicación Open Key en nuestro celular. En la pantalla principal, tocamos el ícono "Deportes y Actividades".
+              </p>
+            </div>
+
+            <!-- Lista completa de pasos siempre visible -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Todos los Pasos de este Tutorial</p>
+                <span id="tut-total-steps-label" class="text-[11px] font-semibold text-pool-teal">8 pasos detallados</span>
+              </div>
+              <div id="steps-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                <!-- Paso 1 (fallback inicial visible) -->
+                <div class="p-3.5 rounded-2xl bg-pool-deep text-white border border-pool-deep shadow-md text-xs">
+                  <strong>1. Paso 1: Ingresar a "Deportes y Actividades"</strong>
+                </div>
               </div>
             </div>
           </div>
@@ -1358,49 +1391,51 @@
     let currentTutId = 1;
     let currentStepIdx = 0;
     let autoPlayInterval = null;
+    let isContinuousMode = true;
     let isAudioEnabled = true;
     let speechPhraseTimeout = null;
     let speechSessionId = 0;
     let availableSpanishVoices = [];
+    let selectedVoiceURI = '';
 
-    function scoreSpanishVoice(voice) {
-      const name = (voice.name || '').toLowerCase();
-      const lang = (voice.lang || '').toLowerCase();
-      if (!lang.startsWith('es')) return -1;
-
-      let score = 10;
-      if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 60;
-      if (name.includes('google')) score += 45;
-      if (name.includes('elena') || name.includes('tomas') || name.includes('dalia') || name.includes('sabina') || name.includes('paulina') || name.includes('mónica') || name.includes('monica') || name.includes('sofia') || name.includes('camila')) score += 35;
-      if (lang.includes('es-ar') || lang.includes('es-419') || lang.includes('es-mx') || lang.includes('es-us')) score += 20;
-      if (voice.localService === false) score += 10;
-      return score;
-    }
-
+    // ==========================================
+    // GESTIÓN DE VOCES NATURALES EN ESPAÑOL
+    // ==========================================
     function populateSpanishVoices() {
       if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const esVoices = voices
-        .filter(v => (v.lang || '').toLowerCase().startsWith('es'))
-        .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      const esVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
 
-      availableSpanishVoices = esVoices;
-      const selectEl = document.getElementById('voice-select');
-      if (!selectEl) return;
+      // Ordenar priorizando voces neuronales / naturales / online en español
+      const scoreVoice = (v) => {
+        const name = (v.name || '').toLowerCase();
+        const lang = (v.lang || '').toLowerCase();
+        let score = 0;
+        if (name.includes('natural') || name.includes('neural')) score += 50;
+        if (name.includes('online')) score += 30;
+        if (name.includes('google')) score += 25;
+        if (name.includes('elena') || name.includes('tomas') || name.includes('dalia') || name.includes('paulina') || name.includes('sabina') || name.includes('monica')) score += 20;
+        if (lang.includes('es-ar') || lang.includes('es-mx') || lang.includes('es-us') || lang.includes('es-419')) score += 15;
+        if (!v.localService) score += 10;
+        return score;
+      };
 
-      const prevValue = selectEl.value;
-      selectEl.innerHTML = '<option value="">Voz Natural Sugerida</option>';
-      esVoices.forEach((v, idx) => {
-        const opt = document.createElement('option');
-        opt.value = v.name;
-        const cleanLabel = v.name.replace('Microsoft ', '').replace(' Online (Natural)', ' (Natural)').replace('Google ', 'Google ');
-        opt.textContent = `${cleanLabel} (${v.lang})`;
-        if (idx === 0 && !prevValue) {
-          opt.selected = true;
-        }
-        selectEl.appendChild(opt);
-      });
-      if (prevValue) selectEl.value = prevValue;
+      availableSpanishVoices = esVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+      const selector = document.getElementById('voice-selector');
+      if (!selector) return;
+
+      const previousValue = selector.value || selectedVoiceURI;
+      selector.innerHTML = '<option value="">Voz natural (Auto)</option>' +
+        availableSpanishVoices.map(v => {
+          const cleanName = v.name.replace(/Microsoft |Google |Online \(Natural\) - /gi, '').trim();
+          return `<option value="${v.voiceURI}">${cleanName} (${v.lang})</option>`;
+        }).join('');
+
+      if (previousValue && availableSpanishVoices.some(v => v.voiceURI === previousValue)) {
+        selector.value = previousValue;
+        selectedVoiceURI = previousValue;
+      }
     }
 
     if ('speechSynthesis' in window) {
@@ -1410,16 +1445,16 @@
 
     function getSelectedVoice() {
       if (!availableSpanishVoices.length) populateSpanishVoices();
-      const selectEl = document.getElementById('voice-select');
-      const chosenName = selectEl ? selectEl.value : '';
-      if (chosenName) {
-        const found = availableSpanishVoices.find(v => v.name === chosenName);
+      if (selectedVoiceURI) {
+        const found = availableSpanishVoices.find(v => v.voiceURI === selectedVoiceURI);
         if (found) return found;
       }
       return availableSpanishVoices[0] || null;
     }
 
     function onVoiceChange() {
+      const selector = document.getElementById('voice-selector');
+      selectedVoiceURI = selector ? selector.value : '';
       if (isAudioEnabled) {
         speakCurrentStep();
       }
@@ -1467,7 +1502,6 @@
     }
 
     function splitIntoNaturalPhrases(text) {
-      // Divide en oraciones o cláusulas cortas para lograr cadencia conversacional humana
       const rawParts = text
         .replace(/([.!?])\s+/g, '$1|')
         .replace(/([;—])\s+/g, '$1|')
@@ -1531,7 +1565,6 @@
           if (currentSession !== speechSessionId) return;
           phraseIndex++;
           if (phraseIndex < phrases.length) {
-            // Pausa respiratoria natural de 230ms entre oraciones
             speechPhraseTimeout = setTimeout(speakNextPhrase, 230);
           } else {
             updateSpeakerUI(false);
@@ -1564,46 +1597,119 @@
       }
 
       if (isAudioEnabled) {
-        speakCurrentStep();
+        if (autoPlayInterval) {
+          clearTimeout(autoPlayInterval);
+          speakCurrentStep(() => {
+            if (autoPlayInterval && isContinuousMode) {
+              autoPlayInterval = setTimeout(advanceGuidedPlayback, 800);
+            } else if (autoPlayInterval) {
+              stopAutoPlay();
+            }
+          });
+        } else {
+          speakCurrentStep();
+        }
       } else {
         stopSpeech();
+        if (autoPlayInterval) {
+          clearTimeout(autoPlayInterval);
+          const stepText = TUTORIALS[currentTutId].steps[currentStepIdx].narration;
+          const proportionalMs = Math.max(3000, stepText.length * 55);
+          autoPlayInterval = setTimeout(() => {
+            if (isContinuousMode) {
+              advanceGuidedPlayback();
+            } else {
+              stopAutoPlay();
+            }
+          }, proportionalMs);
+        }
       }
     }
 
-    function renderTutorial(shouldSpeak = false) {
+    function updateContinuousStatusUI() {
+      const total = TUTORIALS[currentTutId].steps.length;
+      const banner = document.getElementById('continuous-status-banner');
+      const statusTxt = document.getElementById('continuous-status-text');
+      const btnAutoLabel = document.getElementById('label-autoplay');
+      const btnRightLabel = document.getElementById('label-play-all-right');
+
+      if (autoPlayInterval && isContinuousMode) {
+        if (banner) banner.classList.remove('hidden');
+        if (statusTxt) statusTxt.textContent = `Modo continuo activo · Paso ${currentStepIdx + 1} de ${total}`;
+        if (btnAutoLabel) btnAutoLabel.textContent = 'Pausar guía';
+        if (btnRightLabel) btnRightLabel.textContent = 'Pausar reproducción';
+      } else if (autoPlayInterval) {
+        if (banner) banner.classList.add('hidden');
+        if (btnAutoLabel) btnAutoLabel.textContent = 'Pausar paso';
+        if (btnRightLabel) btnRightLabel.textContent = 'Reproducir todo sin pausas';
+      } else {
+        if (banner) banner.classList.add('hidden');
+        if (btnAutoLabel) btnAutoLabel.textContent = isContinuousMode ? 'Reproducir todo' : 'Reproducir paso';
+        if (btnRightLabel) btnRightLabel.textContent = 'Reproducir todo sin pausas';
+      }
+    }
+
+    function onContinuousModeToggle() {
+      const toggleEl = document.getElementById('toggle-continuous-mode');
+      isContinuousMode = toggleEl ? toggleEl.checked : true;
+      updateContinuousStatusUI();
+    }
+
+    function renderSteps() {
       const tut = TUTORIALS[currentTutId];
-      const step = tut.steps[currentStepIdx];
+      if (!tut) return;
+      const listEl = document.getElementById('steps-list');
+      const totalStepsLabel = document.getElementById('tut-total-steps-label');
+      if (totalStepsLabel) {
+        totalStepsLabel.textContent = `${tut.steps.length} pasos detallados`;
+      }
+      if (!listEl) return;
 
-      document.getElementById('tut-badge').textContent = tut.badge;
-      document.getElementById('tut-title').textContent = tut.title;
-      document.getElementById('tut-subtitle').textContent = tut.subtitle;
-      document.getElementById('tut-step-counter').textContent = `Paso ${currentStepIdx + 1} de ${tut.steps.length}`;
-      document.getElementById('tut-narration').textContent = step.narration;
-      document.getElementById('phone-screen-content').innerHTML = step.screen;
-
-      const progressPct = ((currentStepIdx + 1) / tut.steps.length) * 100;
-      document.getElementById('tut-progress-bar').style.width = `${progressPct}%`;
-
-      // Render lista de pasos
-      const listEl = document.getElementById('tut-steps-list');
       listEl.innerHTML = tut.steps.map((s, idx) => {
         const isActive = idx === currentStepIdx;
         return `
-          <button onclick="goToStep(${idx})" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 ${
+          <button type="button" onclick="goToStep(${idx})" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 ${
             isActive
               ? 'bg-pool-deep text-white border-pool-deep shadow-md'
-              : 'bg-pool-sand/70 hover:bg-pool-sand text-slate-800 border-slate-200/80'
+              : 'bg-pool-sand/80 hover:bg-pool-sand text-slate-800 border-slate-200'
           }">
             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
               isActive ? 'bg-pool-aqua text-pool-deep' : 'bg-slate-200 text-slate-700'
             }">${idx + 1}</span>
-            <div>
+            <div class="min-w-0 flex-1">
               <p class="font-bold text-xs sm:text-sm">${s.title}</p>
-              <p class="text-xs mt-0.5 ${isActive ? 'text-slate-200' : 'text-slate-500'}">${s.narration}</p>
+              <p class="text-xs mt-0.5 leading-relaxed ${isActive ? 'text-slate-200' : 'text-slate-600'}">${s.narration}</p>
             </div>
           </button>
         `;
       }).join('');
+    }
+
+    function renderTutorial(shouldSpeak = false) {
+      const tut = TUTORIALS[currentTutId];
+      if (!tut) return;
+      const step = tut.steps[currentStepIdx] || tut.steps[0];
+
+      const badgeEl = document.getElementById('tut-badge');
+      const titleEl = document.getElementById('tut-title');
+      const subtitleEl = document.getElementById('tut-subtitle');
+      const counterEl = document.getElementById('tut-step-counter');
+      const narrationEl = document.getElementById('tut-narration');
+      const screenEl = document.getElementById('phone-screen-content');
+      const progressEl = document.getElementById('tut-progress-bar');
+
+      if (badgeEl) badgeEl.textContent = tut.badge;
+      if (titleEl) titleEl.textContent = tut.title;
+      if (subtitleEl) subtitleEl.textContent = tut.subtitle;
+      if (counterEl) counterEl.textContent = `Paso ${currentStepIdx + 1} de ${tut.steps.length}`;
+      if (narrationEl) narrationEl.textContent = step.narration;
+      if (screenEl) screenEl.innerHTML = step.screen;
+
+      const progressPct = ((currentStepIdx + 1) / tut.steps.length) * 100;
+      if (progressEl) progressEl.style.width = `${progressPct}%`;
+
+      updateContinuousStatusUI();
+      renderSteps();
 
       if (shouldSpeak) {
         speakCurrentStep();
@@ -1618,12 +1724,14 @@
 
       const t1 = document.getElementById('tab-tut-1');
       const t2 = document.getElementById('tab-tut-2');
-      if (id === 1) {
-        t1.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg';
-        t2.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
-      } else {
-        t2.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg';
-        t1.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+      if (t1 && t2) {
+        if (id === 1) {
+          t1.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg';
+          t2.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+        } else {
+          t2.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg';
+          t1.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+        }
       }
       renderTutorial(true);
     }
@@ -1654,7 +1762,36 @@
         clearTimeout(autoPlayInterval);
         autoPlayInterval = null;
       }
-      document.getElementById('label-autoplay').textContent = 'Reproducir Guía';
+      updateContinuousStatusUI();
+    }
+
+    function runCurrentGuidedStep() {
+      if (!autoPlayInterval) return;
+      renderTutorial(false);
+      updateContinuousStatusUI();
+
+      const stepText = TUTORIALS[currentTutId].steps[currentStepIdx].narration;
+      const proportionalMs = Math.max(3000, stepText.length * 55);
+
+      if (isAudioEnabled && 'speechSynthesis' in window) {
+        speakCurrentStep(() => {
+          if (!autoPlayInterval) return;
+          if (isContinuousMode) {
+            autoPlayInterval = setTimeout(advanceGuidedPlayback, 800);
+          } else {
+            stopAutoPlay();
+          }
+        });
+      } else {
+        autoPlayInterval = setTimeout(() => {
+          if (!autoPlayInterval) return;
+          if (isContinuousMode) {
+            advanceGuidedPlayback();
+          } else {
+            stopAutoPlay();
+          }
+        }, proportionalMs);
+      }
     }
 
     function advanceGuidedPlayback() {
@@ -1662,19 +1799,26 @@
       const total = TUTORIALS[currentTutId].steps.length;
       if (currentStepIdx < total - 1) {
         currentStepIdx++;
-        renderTutorial(false);
-        if (isAudioEnabled && 'speechSynthesis' in window) {
-          speakCurrentStep(() => {
-            if (autoPlayInterval) {
-              autoPlayInterval = setTimeout(advanceGuidedPlayback, 900);
-            }
-          });
-        } else {
-          autoPlayInterval = setTimeout(advanceGuidedPlayback, 3800);
-        }
+        runCurrentGuidedStep();
       } else {
         stopAutoPlay();
       }
+    }
+
+    function startContinuousFromBeginning() {
+      if (autoPlayInterval && isContinuousMode) {
+        stopAutoPlay();
+        stopSpeech();
+        return;
+      }
+      stopAutoPlay();
+      stopSpeech();
+      isContinuousMode = true;
+      const toggleEl = document.getElementById('toggle-continuous-mode');
+      if (toggleEl) toggleEl.checked = true;
+      currentStepIdx = 0;
+      autoPlayInterval = true;
+      runCurrentGuidedStep();
     }
 
     function toggleAutoPlay() {
@@ -1682,18 +1826,12 @@
         stopAutoPlay();
         stopSpeech();
       } else {
-        document.getElementById('label-autoplay').textContent = 'Pausar Guía';
-        autoPlayInterval = true;
-        renderTutorial(false);
-        if (isAudioEnabled && 'speechSynthesis' in window) {
-          speakCurrentStep(() => {
-            if (autoPlayInterval) {
-              autoPlayInterval = setTimeout(advanceGuidedPlayback, 900);
-            }
-          });
-        } else {
-          autoPlayInterval = setTimeout(advanceGuidedPlayback, 3800);
+        const total = TUTORIALS[currentTutId].steps.length;
+        if (isContinuousMode && currentStepIdx >= total - 1) {
+          currentStepIdx = 0;
         }
+        autoPlayInterval = true;
+        runCurrentGuidedStep();
       }
     }
 
@@ -1860,9 +1998,11 @@
 
     // Inicialización al cargar
     window.addEventListener('DOMContentLoaded', () => {
+      populateSpanishVoices();
       updateCalculator();
       updatePrintableSheet();
-      renderTutorial();
+      renderTutorial(false);
+      renderSteps();
       renderRules();
     });
   </script>
