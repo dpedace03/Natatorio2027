@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natatorio Dormys Houses – Temporada 2026 - 2027 | CCLM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            pool: {
+              deep: '#0B2545',
+              navy: '#13315C',
+              teal: '#0081A7',
+              aqua: '#00AFB9',
+              light: '#E0F7FA',
+              sand: '#FAF8F5',
+              sandDark: '#EFECE6',
+              gold: '#D4AF37',
+              emerald: '#10B981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #0B2545;
+    }
+    .hero-pattern {
+      background-color: #0B2545;
+      background-image:
+        radial-gradient(at 85% 15%, rgba(0, 175, 185, 0.35) 0px, transparent 55%),
+        radial-gradient(at 15% 85%, rgba(0, 129, 167, 0.45) 0px, transparent 55%),
+        linear-gradient(135deg, #0B2545 0%, #13315C 55%, #005F73 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    /* Estilos de impresión para la Planilla Oficial */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-sheet, #printable-sheet * {
+        visibility: visible;
+      }
+      #printable-sheet {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pool-aqua selection:text-white">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo / Identidad -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-gradient-to-br from-pool-deep via-pool-teal to-pool-aqua flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.483 0 4.345-1 6-3 1.655 2 3.517 3 6 3s4.345-1 6-3M3 19c2.483 0 4.345-1 6-3 1.655 2 3.517 3 6 3s4.345-1 6-3M8 10V6a2 2 0 012-2h1m5 6V6a2 2 0 00-2-2h-1m-3 0v6" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-base md:text-lg text-pool-deep block leading-tight">Natatorio Dormys Houses</span>
+            <span class="text-xs font-medium text-pool-teal tracking-wide">CCLM • Temporada 2026 - 2027</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#inicio" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-pool-teal hover:bg-pool-light/50 transition">Información</a>
+          <a href="#aranceles" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-pool-teal hover:bg-pool-light/50 transition">Aranceles</a>
+          <a href="#inscripcion" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-pool-teal hover:bg-pool-light/50 transition">Planilla Familiar</a>
+          <a href="#tutoriales" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-pool-teal hover:bg-pool-light/50 transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-pool-emerald animate-pulse"></span>
+            Tutoriales Open Key
+          </a>
+          <a href="#reglamento" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-pool-teal hover:bg-pool-light/50 transition">Reglamento</a>
+        </nav>
+
+        <!-- Acciones Rápidas -->
+        <div class="flex items-center gap-2">
+          <button onclick="openReglamentoModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pool-deep text-white text-xs sm:text-sm font-semibold hover:bg-pool-navy transition shadow-sm">
+            <svg class="w-4 h-4 text-pool-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Ver Reglamento</span>
+          </button>
+          <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menú">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1 shadow-lg">
+      <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pool-light/60">Información General</a>
+      <a href="#aranceles" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pool-light/60">Tarifario y Calculadora</a>
+      <a href="#inscripcion" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pool-light/60">Planilla Grupo Familiar</a>
+      <a href="#tutoriales" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-pool-teal bg-pool-light/40">Videos Explicativos Open Key</a>
+      <a href="#reglamento" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pool-light/60">Reglamento Oficial</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO / PORTADA E INFORMACIÓN GENERAL -->
+  <section id="inicio" class="hero-pattern text-white relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
+    <!-- Ondas decorativas -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none">
+        <path d="M0 320C240 240 480 400 720 320C960 240 1200 400 1440 320V600H0V320Z" fill="#00AFB9"/>
+        <path d="M0 420C320 350 640 490 960 420C1200 370 1320 430 1440 400V600H0V420Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Columna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold text-pool-light">
+            <span class="w-2.5 h-2.5 rounded-full bg-pool-emerald animate-ping"></span>
+            <span>TEMPORADA HABILITADA • SÁBADO 05 DE DICIEMBRE 2026</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-tight tracking-tight">
+            Natatorio Dormys Houses <span class="text-pool-aqua block sm:inline">2026 – 2027</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+            Complejo Habitacional Dormys Houses del <strong>CCLM</strong>. Consultá horarios, aranceles vigentes, condiciones de ingreso, generá tu planilla de grupo familiar y aprendé paso a paso cómo inscribirte e invitar mediante <strong>Open Key</strong>.
+          </p>
+
+          <!-- Botones de Acción Rápida -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#tutoriales" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-pool-aqua hover:bg-[#009aa3] text-pool-deep font-bold text-sm sm:text-base shadow-lg shadow-pool-aqua/25 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+              <span>Ver Videos Inscripción Open Key</span>
+            </a>
+            <a href="#inscripcion" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition">
+              <svg class="w-5 h-5 text-pool-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Completar Planilla Familiar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta Resumen de Horarios y Apertura -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-7 text-pool-deep shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-pool-teal">Información Operativa</span>
+                <h2 class="font-display font-bold text-xl text-pool-deep">Datos Clave de Temporada</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Abierto</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Apertura -->
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-pool-sand border border-slate-200/60">
+                <div class="w-10 h-10 rounded-xl bg-pool-teal/15 text-pool-teal flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 uppercase">Habilitación de Temporada</p>
+                  <p class="font-bold text-pool-deep text-sm sm:text-base">Sábado 05 de Diciembre 2026</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Hasta fin de temporada (inscripción en Open Key hasta 28/02/2027)</p>
+                </div>
+              </div>
+
+              <!-- Horario -->
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-pool-sand border border-slate-200/60">
+                <div class="w-10 h-10 rounded-xl bg-pool-aqua/15 text-pool-teal flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 uppercase">Horario de Funcionamiento</p>
+                  <p class="font-bold text-pool-deep text-sm sm:text-base">08:00 a 20:00 Horas</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Todos los días, sujeto a presencia obligatoria de guardavidas.</p>
+                </div>
+              </div>
+
+              <!-- Acceso Grupo Familiar -->
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/70">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-emerald-800 uppercase">Propietarios y Menores de 7 Años</p>
+                  <p class="font-bold text-emerald-950 text-sm sm:text-base">Acceso Sin Cargo ($0)</p>
+                  <p class="text-xs text-emerald-800 mt-0.5">Completando la planilla familiar y registrando el pase en Open Key.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Requisitos Indispensables -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-xl bg-pool-aqua/20 text-pool-aqua flex items-center justify-center mb-3 font-bold">1</div>
+          <h3 class="font-bold text-white text-base mb-1">Revisación Médica al Día</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Obligatoria para todos los concurrentes. Efectuada únicamente por médicos designados por el club. Válida hasta la fecha fijada en el carnet.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-xl bg-pool-gold/25 text-pool-gold flex items-center justify-center mb-3 font-bold">2</div>
+          <h3 class="font-bold text-white text-base mb-1">Expensas al Día</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Es condición mantener expensas al día (la unidad funcional no debe mantener mora mayor a 2 meses según el Reglamento Interno del CCLM).</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center mb-3 font-bold">3</div>
+          <h3 class="font-bold text-white text-base mb-1">Menores de 7 y 12 Años</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed"><strong>Menores de 7 años:</strong> ingreso gratis. <strong>Menores de 12 años:</strong> deben concurrir obligatoriamente acompañados por un adulto.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center mb-3 font-bold">4</div>
+          <h3 class="font-bold text-white text-base mb-1">Entradas de Invitados</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Se adquieren en la Administración del Club de Campo o de forma directa desde la aplicación móvil <strong>Open Key</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TARIFARIO Y ARANCELES VIGENTES + CALCULADORA -->
+  <section id="aranceles" class="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-pool-teal/10 text-pool-teal text-xs font-bold uppercase tracking-wider mb-3">Vigencia desde 5 de Diciembre 2026 • Ordenados de Menor a Mayor</span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-pool-deep">Aranceles para Invitados e Inquilinos</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">Valores oficiales vigentes para la temporada 2026 - 2027 ordenados de menor a mayor importe.</p>
+    </div>
+
+    <!-- Aviso Destacado: Débito por Expensas -->
+    <div class="bg-sky-50 border-2 border-pool-teal/40 rounded-3xl p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm">
+      <div class="w-12 h-12 rounded-2xl bg-pool-teal text-white flex items-center justify-center shrink-0 shadow">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-pool-deep text-base sm:text-lg">Modalidad de Pago: Débito por Expensas</h3>
+        <p class="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed">
+          <strong>El costo de los invitados se debita por expensas</strong> de la unidad funcional correspondiente. Recordá que las entradas/pases deben gestionarse y adquirirse previamente en la <strong>Administración del Club de Campo</strong> o mediante la aplicación <strong>Open Key</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Comparativa de Tarifas (Ordenadas de Menor a Mayor) -->
+    <div class="grid lg:grid-cols-2 gap-8 mb-10">
+      <!-- Tarjeta 1: Invitados de Propietarios o Inquilinos Permanentes -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-pool-deep to-pool-navy p-6 text-white">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-pool-aqua/20 text-pool-aqua text-xs font-bold">Categoría 1</span>
+            <span class="text-xs text-slate-300">Ordenado de Menor a Mayor</span>
+          </div>
+          <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">Invitados de Propietarios o Inquilinos Anuales</h3>
+        </div>
+        <div class="p-6 flex-1 divide-y divide-slate-100">
+          <div class="py-3.5 flex items-center justify-between bg-emerald-50/60 -mx-6 px-6">
+            <div>
+              <p class="font-bold text-emerald-950">1. Menores de 7 años</p>
+              <p class="text-xs text-emerald-700">Acceso sin cargo (acompañados por un adulto)</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-emerald-700">Gratis ($0)</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">2. Por Día (Lunes a Jueves)</p>
+              <p class="text-xs text-slate-500">Días hábiles no feriados • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$20.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">3. Por Día (Viernes a Domingo y Feriados)</p>
+              <p class="text-xs text-slate-500">Fines de semana y feriados • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$30.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">4. Por Quincena</p>
+              <p class="text-xs text-slate-500">Vigencia 15 días corridos • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$214.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">5. Por Mes</p>
+              <p class="text-xs text-slate-500">Vigencia 30 días corridos • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$388.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">6. Por Temporada Completa</p>
+              <p class="text-xs text-slate-500">Toda la temporada 2026/2027 • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-teal">$737.000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Invitados de Inquilinos de Temporada -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-pool-teal to-pool-aqua p-6 text-white">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-pool-deep/30 text-white text-xs font-bold">Categoría 2</span>
+            <span class="text-xs text-white/90">Ordenado de Menor a Mayor</span>
+          </div>
+          <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">Invitados de Inquilinos de Temporada</h3>
+        </div>
+        <div class="p-6 flex-1 divide-y divide-slate-100">
+          <div class="py-3.5 flex items-center justify-between bg-emerald-50/60 -mx-6 px-6">
+            <div>
+              <p class="font-bold text-emerald-950">1. Menores de 7 años</p>
+              <p class="text-xs text-emerald-700">Acceso sin cargo (acompañados por un adulto)</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-emerald-700">Gratis ($0)</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">2. Por Día (Lunes a Jueves)</p>
+              <p class="text-xs text-slate-500">Días hábiles no feriados • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$24.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">3. Por Día (Viernes a Domingo)</p>
+              <p class="text-xs text-slate-500">Fines de semana • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$34.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">4. Por Quincena</p>
+              <p class="text-xs text-slate-500">Vigencia 15 días corridos • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$261.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">5. Por Mes</p>
+              <p class="text-xs text-slate-500">Vigencia 30 días corridos • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-deep">$469.000</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-pool-deep">6. Por Temporada Completa</p>
+              <p class="text-xs text-slate-500">Toda la temporada 2026/2027 • Débito por expensas</p>
+            </div>
+            <span class="font-display font-extrabold text-xl text-pool-teal">$944.000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nota importante Adicional Inquilinos de Temporada -->
+    <div class="bg-amber-50 border border-amber-200/90 rounded-3xl p-6 sm:p-7 mb-10 flex flex-col md:flex-row gap-5 items-start md:items-center">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <h4 class="font-display font-bold text-amber-950 text-lg">Arancel Inquilinos de Temporada – Grupo Familiar (Punto 3)</h4>
+        <p class="text-sm text-amber-900 leading-relaxed">
+          A los <strong>inquilinos de temporada</strong> se les cobra un <strong>adicional pileta equivalente al valor de 1 expensa Dormy vigente al día de la fecha, por unidad (Dormy) y por mes</strong>, independientemente de la cantidad de integrantes del grupo familiar (que para este tipo de inquilino comprende <strong>cónyuges e hijos solamente</strong>).
+        </p>
+      </div>
+    </div>
+
+    <!-- Calculadora Rápida de Presupuesto para Invitados -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pool-teal">Herramienta Interactiva • Débito por Expensas</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-pool-deep">Calculadora Rápida de Aranceles para Invitados</h3>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold">
+          Menores de 7 años: Gratis ($0)
+        </span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-6 items-end">
+        <div>
+          <label for="calc-category" class="block text-xs font-bold uppercase text-slate-600 mb-2">Categoría del Anfitrión</label>
+          <select id="calc-category" class="w-full rounded-xl border border-slate-300 bg-pool-sand px-3.5 py-3 text-sm font-semibold text-pool-deep focus:outline-none focus:ring-2 focus:ring-pool-teal">
+            <option value="prop">Invitados de Propietarios o Inquilinos Anuales</option>
+            <option value="temp">Invitados de Inquilinos de Temporada</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="calc-plan" class="block text-xs font-bold uppercase text-slate-600 mb-2">Tipo de Pase (Menor a Mayor)</label>
+          <select id="calc-plan" class="w-full rounded-xl border border-slate-300 bg-pool-sand px-3.5 py-3 text-sm font-semibold text-pool-deep focus:outline-none focus:ring-2 focus:ring-pool-teal">
+            <option value="menor7">Menores de 7 años ($0)</option>
+            <option value="dia_lv" selected>Por Día (Lunes a Jueves)</option>
+            <option value="dia_fd">Por Día (Viernes a Domingo / Fer.)</option>
+            <option value="quincena">Por Quincena</option>
+            <option value="mes">Por Mes</option>
+            <option value="temporada">Por Temporada Completa</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="calc-qty" class="block text-xs font-bold uppercase text-slate-600 mb-2">Cantidad de Invitados</label>
+          <input id="calc-qty" type="number" min="1" max="30" value="1" class="w-full rounded-xl border border-slate-300 bg-pool-sand px-3.5 py-3 text-sm font-bold text-pool-deep focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+        </div>
+
+        <div class="bg-pool-deep text-white rounded-2xl p-4 flex flex-col justify-center">
+          <span class="text-xs text-pool-aqua font-semibold uppercase">Total a Debitar por Expensas</span>
+          <span id="calc-total" class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">$20.000</span>
+          <span id="calc-unit-note" class="text-[11px] text-slate-300 mt-0.5">$20.000 por persona • Se debita por expensas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INSCRIPCIÓN Y FORMULARIO DIGITAL / IMPRIMIBLE DE GRUPO FAMILIAR -->
+  <section id="inscripcion" class="py-16 md:py-20 bg-pool-sandDark/60 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-pool-deep/10 text-pool-deep text-xs font-bold uppercase tracking-wider mb-3">Control del Natatorio</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-pool-deep">Planilla de Grupo Familiar 2026 – 2027</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          El acceso es sin cargo para el grupo familiar del propietario, debiéndose completar el formulario oficial y entregarlo al <strong>Control del Natatorio</strong> (además de realizar el alta en Open Key).
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Panel de Carga Interactiva -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6 no-print">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="font-display font-bold text-xl text-pool-deep">Completá tus Datos para Generar la Planilla</h3>
+            <p class="text-xs text-slate-500 mt-1">Los datos se reflejan en tiempo real en la vista previa lista para imprimir o guardar como PDF.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Dormy N°</label>
+              <input id="form-dormy" type="text" placeholder="Ej: 42" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Condición</label>
+              <select id="form-condicion" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pool-teal">
+                <option value="propietario">Propietario (Sí)</option>
+                <option value="inquilino_anual">Inquilino Permanente / Anual (No Prop.)</option>
+                <option value="inquilino_temp">Inquilino de Temporada (No Prop.)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Fechas de alquiler (visibles si es inquilino) -->
+          <div id="inquilino-dates-box" class="hidden grid sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div>
+              <label class="block text-xs font-bold uppercase text-amber-900 mb-1.5">Inquilino Desde</label>
+              <input id="form-desde" type="date" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-amber-900 mb-1.5">Inquilino Hasta</label>
+              <input id="form-hasta" type="date" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-medium" />
+            </div>
+            <p id="inquilino-rule-hint" class="sm:col-span-2 text-xs text-amber-800 font-medium">
+              Nota: Para inquilinos de temporada el grupo familiar comprende únicamente cónyuge e hijos.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Apellido y Nombre del Titular</label>
+            <input id="form-titular" type="text" placeholder="Ej: Pérez, Juan Carlos" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+          </div>
+
+          <!-- Campos por vínculo familiar -->
+          <div class="space-y-3 pt-2">
+            <p class="text-xs font-bold uppercase text-pool-teal tracking-wider">Integrantes del Grupo Familiar Declarado</p>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Cónyuge</label>
+              <input id="form-conyuge" type="text" placeholder="Nombre y apellido del cónyuge" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Hijos</label>
+              <input id="form-hijos" type="text" placeholder="Ej: Sofía Pérez, Lucas Pérez" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+
+            <div class="extended-family-field">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Hijos Políticos</label>
+              <input id="form-hijos-pol" type="text" placeholder="Nombres y apellidos" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+
+            <div class="extended-family-field">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nietos</label>
+              <input id="form-nietos" type="text" placeholder="Nombres y apellidos" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+
+            <div class="extended-family-field">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Padres y/o Suegros</label>
+              <input id="form-padres" type="text" placeholder="Nombres y apellidos" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+
+            <div class="extended-family-field">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Hermanos</label>
+              <input id="form-hermanos" type="text" placeholder="Nombres y apellidos" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pool-teal" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+            <button onclick="window.print()" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-pool-deep hover:bg-pool-navy text-white font-bold text-sm shadow-md transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Imprimir / Guardar PDF</span>
+            </button>
+            <button onclick="copySheetText()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-pool-sand hover:bg-slate-200 text-pool-deep font-semibold text-sm border border-slate-300 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copiar Texto</span>
+            </button>
+            <button onclick="resetSheetForm()" class="px-4 py-3 rounded-xl text-slate-500 hover:text-red-600 text-sm font-medium transition">
+              Limpiar
+            </button>
+          </div>
+          <div id="copy-toast" class="hidden text-center text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2">
+            ¡Datos de la planilla copiados al portapapeles!
+          </div>
+        </div>
+
+        <!-- Vista Previa Oficial A4 Imprimible de la Planilla -->
+        <div class="lg:col-span-6">
+          <div id="printable-sheet" class="bg-white rounded-3xl border-2 border-slate-300 shadow-xl p-6 sm:p-8 text-slate-900 space-y-5">
+            <!-- Encabezado Oficial -->
+            <div class="border-b-2 border-pool-deep pb-4 text-center space-y-1">
+              <p class="text-[11px] font-bold uppercase tracking-widest text-pool-teal">Club de Campo La Martona • CCLM</p>
+              <h3 class="font-display font-extrabold text-lg sm:text-xl text-pool-deep tracking-tight">
+                NATATORIO DORMYS HOUSES – TEMPORADA 2026 - 2027
+              </h3>
+              <p class="text-xs font-bold text-slate-700">
+                HABILITACIÓN TEMPORADA: SÁBADO 05 DE DICIEMBRE 2026 HASTA FIN TEMPORADA
+              </p>
+              <p class="text-xs font-extrabold text-pool-teal">
+                HORARIO: 08:00 a 20:00 Horas
+              </p>
+            </div>
+
+            <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">
+              El acceso es <strong>sin cargo</strong> para el grupo familiar del propietario, debiéndose completar el presente formulario y entregarlo al <strong>Control del Natatorio</strong>.
+            </p>
+
+            <!-- Datos de Unidad y Condición -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-pool-sand/60 p-3.5 rounded-2xl border border-slate-200">
+              <div class="flex items-baseline gap-2">
+                <span class="font-extrabold text-pool-deep shrink-0">DORMY N°:</span>
+                <span id="prev-dormy" class="font-mono font-bold text-pool-deep border-b border-dotted border-slate-500 flex-1">...........</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-extrabold text-pool-deep shrink-0">PROPIETARIO:</span>
+                <span id="prev-prop" class="font-bold text-pool-deep">SÍ [ X ]  -  NO [  ]</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-1 border-t border-slate-200/80">
+                <span class="font-extrabold text-pool-deep">INQUILINO:</span>
+                <span>Desde: <strong id="prev-desde" class="font-mono border-b border-dotted border-slate-500 px-1">..../..../......</strong></span>
+                <span>Hasta: <strong id="prev-hasta" class="font-mono border-b border-dotted border-slate-500 px-1">..../..../......</strong></span>
+              </div>
+            </div>
+
+            <!-- Listado Familiar -->
+            <div class="space-y-3 text-xs sm:text-sm pt-1">
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Apellido y nombre del titular:</span>
+                <span id="prev-titular" class="text-pool-deep font-bold">............................................................</span>
+              </div>
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Cónyuge:</span>
+                <span id="prev-conyuge" class="text-slate-800 font-medium">............................................................................</span>
+              </div>
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Hijos:</span>
+                <span id="prev-hijos" class="text-slate-800 font-medium">................................................................................</span>
+              </div>
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Hijos políticos:</span>
+                <span id="prev-hijos-pol" class="text-slate-800 font-medium">....................................................................</span>
+              </div>
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Nietos:</span>
+                <span id="prev-nietos" class="text-slate-800 font-medium">..............................................................................</span>
+              </div>
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Padres y/o Suegros:</span>
+                <span id="prev-padres" class="text-slate-800 font-medium">............................................................</span>
+              </div>
+              <div class="border-b border-dotted border-slate-400 pb-1.5 flex flex-wrap gap-1.5">
+                <span class="font-bold text-slate-800">Hermanos:</span>
+                <span id="prev-hermanos" class="text-slate-800 font-medium">..........................................................................</span>
+              </div>
+            </div>
+
+            <!-- Firma y Notas al pie -->
+            <div class="pt-7 flex justify-end">
+              <div class="w-56 text-center border-t border-slate-700 pt-1.5 text-xs font-bold text-slate-800">
+                Firma del Titular
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1 leading-snug">
+              <p class="font-bold text-pool-deep">Precios vigentes a partir del 5 de diciembre de 2026 (Débito por expensas):</p>
+              <p>• <strong>Invitados de Propietarios o Inquilinos Anuales:</strong> L-J $20.000 | V-D y Fer. $30.000 | Quincena $214.000 | Mes $388.000 | Temp. $737.000.</p>
+              <p>• <strong>Invitados de Inquilinos de Temporada:</strong> L-J $24.000 | V-D $34.000 | Quincena $261.000 | Mes $469.000 | Temp. $944.000.</p>
+              <p>• <strong>Menores de 7 años:</strong> gratis. <strong>Menores de 12 años:</strong> deben concurrir acompañados por un adulto.</p>
+              <p>• Es condición mantener <strong>expensas al día</strong> y tener la <strong>revisación médica al día</strong> para ingresar al natatorio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TUTORIALES / VIDEOS EXPLICATIVOS DE INSCRIPCIÓN POR OPEN KEY -->
+  <section id="tutoriales" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pool-aqua/15 text-pool-teal text-xs font-bold uppercase tracking-wider mb-3">
+        <span class="w-2 h-2 rounded-full bg-pool-teal"></span>
+        Guía Multimedia Oficial Open Key
+      </span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-pool-deep">Videos Explicativos de Inscripción</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">
+        Seguí paso a paso las instrucciones en video interactivo para anotar a tu grupo familiar o gestionar el pase de un invitado desde la app <strong>Open Key</strong>. También podés cargar tus archivos locales <code>video_1.mp4</code> o <code>video_2.mp4</code>.
+      </p>
+    </div>
+
+    <!-- Selector de Tutorial (Video 1 vs Video 2) -->
+    <div class="flex flex-col sm:flex-row justify-center gap-3 mb-8">
+      <button onclick="selectTutorial(1)" id="tab-tut-1" class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg">
+        <span class="w-7 h-7 rounded-full bg-pool-aqua text-pool-deep flex items-center justify-center font-extrabold text-xs">1</span>
+        <span>Video 1: Inscribir Titular y Grupo Familiar ($0)</span>
+      </button>
+      <button onclick="selectTutorial(2)" id="tab-tut-2" class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+        <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-extrabold text-xs">2</span>
+        <span>Video 2: Inscribir un Invitado y Elegir Paquete</span>
+      </button>
+    </div>
+
+    <!-- Contenedor Principal del Reproductor Interactivo -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+        <!-- Columna Izquierda: Simulador Visual de Celular Open Key / Reproductor de Video Local -->
+        <div class="md:col-span-5 bg-gradient-to-b from-pool-deep to-pool-navy p-6 sm:p-8 flex flex-col items-center justify-between text-white">
+          <div class="w-full flex items-center justify-between mb-4">
+            <span id="tut-badge" class="px-3 py-1 rounded-full bg-pool-aqua/20 text-pool-aqua text-xs font-bold">Tutorial 1 de 2</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 transition">
+              <svg class="w-4 h-4 text-pool-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Cargar MP4 local</span>
+              <input type="file" id="local-video-input" accept="video/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Reproductor de Video Local (Oculto hasta que el usuario suba archivo) -->
+          <div id="local-video-wrapper" class="hidden w-full max-w-[310px] rounded-3xl overflow-hidden border-4 border-slate-700 bg-black shadow-2xl my-2">
+            <video id="local-video-player" controls class="w-full h-auto max-h-[480px]"></video>
+            <div class="p-2.5 bg-slate-900 flex justify-between items-center text-xs">
+              <span id="local-video-name" class="truncate text-slate-300">video.mp4</span>
+              <button onclick="closeLocalVideo()" class="text-pool-aqua font-bold hover:underline ml-2">Volver a Simulación</button>
+            </div>
+          </div>
+
+          <!-- Pantalla Simulada de App Open Key (Sincronizada con el paso activo) -->
+          <div id="phone-simulator" class="w-full max-w-[300px] bg-slate-100 text-slate-900 rounded-[2.2rem] border-[6px] border-slate-800 shadow-2xl overflow-hidden">
+            <!-- Barra superior app La Martona / Open Key -->
+            <div class="bg-white px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-400">☰</span>
+              <span class="font-bold text-sm text-slate-800">La Martona • OpenKey</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">OK</span>
+            </div>
+
+            <!-- Contenido dinámico de la pantalla del teléfono -->
+            <div id="phone-screen-content" class="p-4 min-h-[340px] flex flex-col justify-between bg-[#F4F6F8]">
+              <!-- Se rellena vía JS según el paso -->
+            </div>
+
+            <!-- Barra inferior del teléfono -->
+            <div class="bg-white border-t border-slate-200 py-2 px-6 flex justify-around text-[10px] font-semibold text-slate-500">
+              <span class="text-pool-teal font-bold">⌂ Home</span>
+              <span>▤ Reservas</span>
+            </div>
+          </div>
+
+          <!-- Controles de Reproducción Automática del Tutorial -->
+          <div class="w-full max-w-[300px] mt-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="prevStep()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Paso anterior">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <button onclick="toggleAutoPlay()" id="btn-autoplay" class="flex-1 py-2.5 px-4 rounded-xl bg-pool-aqua hover:bg-[#009aa3] text-pool-deep font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow">
+                <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+                <span id="label-autoplay">Reproducir Guía</span>
+              </button>
+
+              <button onclick="nextStep()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Siguiente paso">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <!-- Barra de progreso -->
+            <div class="w-full bg-white/15 h-1.5 rounded-full overflow-hidden">
+              <div id="tut-progress-bar" class="bg-pool-aqua h-full transition-all duration-300" style="width: 12.5%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Explicación del Paso Activo + Lista Interactiva de Pasos -->
+        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <!-- Encabezado del Tutorial Seleccionado -->
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <h3 id="tut-title" class="font-display font-extrabold text-xl sm:text-2xl text-pool-deep">
+                  Inscribir al Titular y Grupo Familiar en Open Key
+                </h3>
+                <p id="tut-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Alta gratuita ($0) para propietarios e inquilinos anuales registrados.
+                </p>
+              </div>
+              <span id="tut-step-counter" class="px-3.5 py-1.5 rounded-xl bg-pool-deep text-white text-xs font-extrabold shrink-0">
+                Paso 1 de 8
+              </span>
+            </div>
+
+            <!-- Subtítulo / Narración destacada del paso activo + Control de Parlante y Selector de Voz -->
+            <div class="my-5 p-4 sm:p-5 rounded-2xl bg-pool-light/60 border border-pool-aqua/40 shadow-sm flex flex-col gap-3">
+              <div class="flex items-start gap-3.5">
+                <button onclick="toggleAudioNarration()" id="btn-speaker" type="button" title="Activar o silenciar narración de audio en español" aria-label="Control de audio y parlante" class="w-11 h-11 rounded-xl bg-pool-teal hover:bg-pool-deep text-white flex items-center justify-center shrink-0 mt-0.5 shadow transition transform active:scale-95">
+                  <svg id="speaker-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                  <svg id="speaker-icon-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l-2-2m-2 2l-2-2m2 2l2 2" />
+                  </svg>
+                </button>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-pool-teal">Explicación del Paso Activo</p>
+                      <button onclick="toggleAudioNarration()" id="audio-status-badge" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">
+                        <span id="audio-wave-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        <span id="audio-status-text">Voz activa</span>
+                      </button>
+                    </div>
+                    <!-- Selector discreto de voz natural -->
+                    <div class="flex items-center gap-1.5">
+                      <label for="voice-select" class="text-[10px] font-bold uppercase text-slate-500">Voz:</label>
+                      <select id="voice-select" onchange="onVoiceChange()" class="max-w-[180px] truncate rounded-lg border border-pool-aqua/40 bg-white/90 px-2 py-1 text-[11px] font-semibold text-pool-deep focus:outline-none focus:ring-1 focus:ring-pool-teal">
+                        <option value="">Automática (Español Natural)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p id="tut-narration" class="text-sm sm:text-base font-semibold text-pool-deep mt-2 leading-relaxed">
+                    Para comenzar, abrimos la aplicación Open Key en nuestro celular. En la pantalla principal, tocamos el ícono "Deportes y Actividades".
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lista de pasos -->
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Todos los Pasos de este Tutorial</p>
+              <div id="tut-steps-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Recordá seleccionar <strong>NATATORIO DORMYS 2026/2027</strong> (no el del año anterior).</span>
+            <span class="font-semibold text-pool-teal">Vencimiento inscripción: 28/02/2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REGLAMENTO OFICIAL DEL NATATORIO (SECCIÓN COMPLETA CON BUSCADOR Y FILTROS) -->
+  <section id="reglamento" class="py-16 md:py-24 bg-pool-deep text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pool-gold/20 text-pool-gold text-xs font-bold uppercase tracking-wider mb-3">
+            Comisión Interna Dormys • Ministerio de Salud y Acción Social
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl">Reglamento Oficial del Natatorio</h2>
+          <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+            Normas obligatorias para todos los usuarios sin distinción de sexo o edad, destinadas a asegurar una pacífica y armoniosa convivencia.
+          </p>
+        </div>
+
+        <!-- Buscador en tiempo real -->
+        <div class="w-full lg:w-80">
+          <div class="relative">
+            <input id="rules-search" type="text" placeholder="Buscar norma (ej: mate, gorra, reposera...)" class="w-full rounded-2xl bg-white/10 border border-white/20 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-pool-aqua" />
+            <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div class="flex flex-wrap gap-2 mb-8" id="rules-filters">
+        <button data-cat="all" class="rule-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pool-aqua text-pool-deep transition">Todas las Normas</button>
+        <button data-cat="ingreso" class="rule-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">Ingreso y Revisación</button>
+        <button data-cat="higiene" class="rule-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">Higiene y Vestimenta</button>
+        <button data-cat="mesas" class="rule-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">Mesas y Reposeras</button>
+        <button data-cat="prohibiciones" class="rule-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">Prohibiciones Estrictas</button>
+        <button data-cat="sanciones" class="rule-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">Sanciones y Autoridad</button>
+      </div>
+
+      <!-- Grid de Artículos del Reglamento -->
+      <div id="rules-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <div id="rules-empty" class="hidden text-center py-12 bg-white/5 rounded-3xl border border-white/10">
+        <p class="text-slate-300 font-semibold">No se encontraron artículos que coincidan con tu búsqueda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#071930] text-slate-400 py-10 border-t border-white/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white">Complejo Habitacional Dormys Houses – CCLM</p>
+        <p class="mt-0.5">Temporada de Natatorio 2026 - 2027 • Comisión Interna Dormys</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="#inicio" class="hover:text-white transition">Inicio</a>
+        <a href="#aranceles" class="hover:text-white transition">Aranceles</a>
+        <a href="#inscripcion" class="hover:text-white transition">Planilla Familiar</a>
+        <a href="#tutoriales" class="hover:text-white transition">Open Key</a>
+        <a href="#reglamento" class="hover:text-white transition">Reglamento</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Acceso Rápido al Reglamento Completo -->
+  <div id="reglamento-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-pool-deep text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-pool-aqua font-bold">Texto Oficial Aprobado por Comisión Interna Dormys</span>
+          <h3 class="font-display font-bold text-lg sm:text-xl">Reglamento para la Utilización de la Pileta de Natación</h3>
+        </div>
+        <button onclick="closeReglamentoModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+        <p class="font-semibold text-pool-deep bg-pool-sand p-3.5 rounded-2xl border border-slate-200">
+          Estas normas tienen el objetivo de asegurar una pacífica y armoniosa convivencia de los concurrentes a la pileta y el ingresante se compromete a cumplirlas.
+        </p>
+        <ul class="space-y-3 list-disc pl-5">
+          <li><strong>Habilitación por Expensas:</strong> Podrán hacer uso de la pileta los socios propietarios, inquilinos e invitados cuya unidad funcional no deberá mantener una mora de más de 2 meses en sus expensas según lo establece el Reglamento Interno del CCLM.</li>
+          <li><strong>Carnet y Control Médico:</strong> Los carnets de natación (o cualquier otro elemento que lo reemplace), en los que constarán los datos del asociado y el control médico del estado sanitario del titular, deberán ser entregados al guardavida para poder ingresar al natatorio.</li>
+          <li><strong>Revisación Médica Obligatoria:</strong> Debe ser efectuada por los médicos designados a tal efecto y será la única que tendrá validez. Regirá hasta la finalización del día fijado en el carnet y/o certificación. Aún aprobada, no podrá ingresar quien presente granos, erupciones en la piel, curaciones, vendajes o heridas.</li>
+          <li><strong>Baño Higiénico:</strong> Es obligatorio el baño higiénico antes de entrar al recinto del natatorio (aunque solo se pretenda tomar sol), previo a la revisación, y cada vez que el socio salga y vuelva a ingresar al recinto.</li>
+          <li><strong>Vestimenta:</strong> Usar vestimenta que no ofenda a la moral y buenas costumbres. Cabello largo: uso obligatorio de gorra para bañarse. Remeras al ingresar al agua: deben ser las adecuadas.</li>
+          <li><strong>Sillas, Reposeras y Mesas:</strong> Cada asociado con carnet puede traer hasta una (1) silla y/o reposera propia (sin responsabilidad de la Institución por deterioros o sustracciones). A cada mesa le corresponde una reposera; si falta, quien concurra a la mesa puede solicitarla. Prohibido reservar mesa o reposera dejando toallas, bolsos o elementos personales; se ocupan a medida que se ingresa.</li>
+          <li><strong>Prohibiciones:</strong> No está permitido el uso de cosméticos, cremas o bronceadores (excepto pantallas solares); juegos de mano, pelotas u otros objetos, correr o luchar; fumar, ingerir bebidas o alimentos dentro del recinto (excepto agua mineral en envase plástico y mate apoyando el termo contra el cerco perimetral); colchones neumáticos y colchonetas; bolsos grandes (solo pequeños bolsos de mano); equipos de audio sin auriculares; ingresar sin la presencia del guardavida.</li>
+          <li><strong>Sanciones:</strong> La violación de cualquiera de estas disposiciones dará origen a sanciones disciplinarias tanto para el asociado como para el empleado que las permitiese. Encargados y guardavidas están autorizados a prohibir el ingreso y elevar informe a Secretaría para la Comisión de Reglamento y Disciplina.</li>
+        </ul>
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950 text-center">
+          RECUERDE QUE ESTAS DISPOSICIONES SON DICTADAS POR EL MINISTERIO DE SALUD Y ACCIÓN SOCIAL Y EL CCLM ES RESPONSABLE POR EL ESTRICTO CUMPLIMIENTO DE ELLAS.
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button onclick="closeReglamentoModal()" class="px-5 py-2.5 rounded-xl bg-pool-deep text-white text-sm font-bold hover:bg-pool-navy">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. NAVEGACIÓN MÓVIL Y MODAL REGLAMENTO
+    // ==========================================
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    function openReglamentoModal() {
+      document.getElementById('reglamento-modal').classList.remove('hidden');
+    }
+    function closeReglamentoModal() {
+      document.getElementById('reglamento-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 2. CALCULADORA DE ARANCELES PARA INVITADOS
+    // ==========================================
+    const RATES = {
+      prop: {
+        menor7: 0,
+        dia_lv: 20000,
+        dia_fd: 30000,
+        quincena: 214000,
+        mes: 388000,
+        temporada: 737000
+      },
+      temp: {
+        menor7: 0,
+        dia_lv: 24000,
+        dia_fd: 34000,
+        quincena: 261000,
+        mes: 469000,
+        temporada: 944000
+      }
+    };
+
+    function formatARS(num) {
+      return '$' + num.toLocaleString('es-AR');
+    }
+
+    function updateCalculator() {
+      const cat = document.getElementById('calc-category').value;
+      const plan = document.getElementById('calc-plan').value;
+      const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+      const unitPrice = RATES[cat][plan];
+      const total = unitPrice * qty;
+
+      document.getElementById('calc-total').textContent = unitPrice === 0 ? 'Gratis ($0)' : formatARS(total);
+      document.getElementById('calc-unit-note').textContent = unitPrice === 0
+        ? `Menores de 7 años sin cargo (${qty} invitado${qty > 1 ? 's' : ''})`
+        : `${formatARS(unitPrice)} por persona × ${qty} invitado${qty > 1 ? 's' : ''} • Se debita por expensas`;
+    }
+
+    ['calc-category', 'calc-plan', 'calc-qty'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+
+    // ==========================================
+    // 3. FORMULARIO INTERACTIVO Y PLANILLA IMPRIMIBLE
+    // ==========================================
+    function formatDateAR(isoDate) {
+      if (!isoDate) return '..../..../......';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function updatePrintableSheet() {
+      const getVal = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      };
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      const dormy = getVal('form-dormy');
+      const condEl = document.getElementById('form-condicion');
+      const condicion = condEl ? condEl.value : 'propietario';
+      const desde = getVal('form-desde');
+      const hasta = getVal('form-hasta');
+      const titular = getVal('form-titular');
+      const conyuge = getVal('form-conyuge');
+      const hijos = getVal('form-hijos');
+      const hijosPol = getVal('form-hijos-pol');
+      const nietos = getVal('form-nietos');
+      const padres = getVal('form-padres');
+      const hermanos = getVal('form-hermanos');
+
+      // Mostrar/ocultar fechas de inquilino y ajustar campos permitidos
+      const datesBox = document.getElementById('inquilino-dates-box');
+      const extendedFields = document.querySelectorAll('.extended-family-field');
+      if (condicion === 'propietario') {
+        if (datesBox) datesBox.classList.add('hidden');
+        setTxt('prev-prop', 'SÍ [ X ]  -  NO [  ]');
+        extendedFields.forEach(el => el.classList.remove('opacity-40'));
+      } else {
+        if (datesBox) datesBox.classList.remove('hidden');
+        setTxt('prev-prop', 'SÍ [  ]  -  NO [ X ]');
+        if (condicion === 'inquilino_temp') {
+          extendedFields.forEach(el => el.classList.add('opacity-40'));
+        } else {
+          extendedFields.forEach(el => el.classList.remove('opacity-40'));
+        }
+      }
+
+      setTxt('prev-dormy', dormy || '...........');
+      setTxt('prev-desde', condicion === 'propietario' ? '..../..../......' : formatDateAR(desde));
+      setTxt('prev-hasta', condicion === 'propietario' ? '..../..../......' : formatDateAR(hasta));
+      setTxt('prev-titular', titular || '............................................................');
+      setTxt('prev-conyuge', conyuge || '............................................................................');
+      setTxt('prev-hijos', hijos || '................................................................................');
+      setTxt('prev-hijos-pol', condicion === 'inquilino_temp' ? 'No aplica (Inq. Temporada)' : (hijosPol || '....................................................................'));
+      setTxt('prev-nietos', condicion === 'inquilino_temp' ? 'No aplica (Inq. Temporada)' : (nietos || '..............................................................................'));
+      setTxt('prev-padres', condicion === 'inquilino_temp' ? 'No aplica (Inq. Temporada)' : (padres || '............................................................'));
+      setTxt('prev-hermanos', condicion === 'inquilino_temp' ? 'No aplica (Inq. Temporada)' : (hermanos || '..........................................................................'));
+    }
+
+    ['form-dormy', 'form-condicion', 'form-desde', 'form-hasta', 'form-titular', 'form-conyuge', 'form-hijos', 'form-hijos-pol', 'form-nietos', 'form-padres', 'form-hermanos'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updatePrintableSheet);
+    });
+
+    function resetSheetForm() {
+      ['form-dormy', 'form-desde', 'form-hasta', 'form-titular', 'form-conyuge', 'form-hijos', 'form-hijos-pol', 'form-nietos', 'form-padres', 'form-hermanos'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const condEl = document.getElementById('form-condicion');
+      if (condEl) condEl.value = 'propietario';
+      updatePrintableSheet();
+    }
+
+    function copySheetText() {
+      const sheetEl = document.getElementById('printable-sheet');
+      if (!sheetEl) return;
+      const text = sheetEl.innerText;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      const toast = document.getElementById('copy-toast');
+      if (toast) {
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+    }
+
+    // ==========================================
+    // 4. SIMULADOR INTERACTIVO TUTORIALES OPEN KEY
+    // ==========================================
+    const TUTORIALS = {
+      1: {
+        badge: 'Tutorial 1 de 2 • Grupo Familiar',
+        title: 'Inscribir al Titular y Grupo Familiar en Open Key',
+        subtitle: 'Alta gratuita ($0) para propietarios e inquilinos anuales registrados.',
+        steps: [
+          {
+            title: 'Paso 1: Ingresar a "Deportes y Actividades"',
+            narration: 'Para comenzar, abrimos la aplicación Open Key en nuestro celular. En la pantalla principal, tocamos el ícono "Deportes y Actividades".',
+            screen: `
+              <div class="space-y-3">
+                <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs text-slate-600">
+                  <p class="font-bold text-slate-800">ASAMBLEA – DOCUMENTACIÓN</p>
+                  <p class="text-[11px] mt-0.5">Sres. Propietarios, les enviamos la documentación...</p>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-semibold">
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-500">🚨<br/>Emergencia</div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-500">👥<br/>Invitar</div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-500">🎫<br/>Tickets</div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-500">ℹ️<br/>Info Inst.</div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-500">👤<br/>Info Pers.</div>
+                  <div class="bg-pool-teal/15 p-2.5 rounded-xl border-2 border-pool-teal text-pool-deep font-extrabold shadow-sm ring-2 ring-pool-aqua/40">🏊<br/>Deportes y Activ.</div>
+                </div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Tocá en "Deportes y Actividades"</div>
+            `
+          },
+          {
+            title: 'Paso 2: Seleccionar "INSCRIPCIONES"',
+            narration: 'Una vez dentro de Deportes y Actividades, elegimos la primera opción que aparece arriba de todo: "INSCRIPCIONES".',
+            screen: `
+              <div class="space-y-2">
+                <p class="text-xs font-bold text-slate-700 mb-2">← Deportes y Actividades</p>
+                <div class="bg-pool-teal/15 border-2 border-pool-teal p-3 rounded-xl flex items-center gap-2.5 font-extrabold text-xs text-pool-deep shadow-sm">
+                  <span>🪪</span> <span>INSCRIPCIONES</span>
+                </div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600">🎾 Tenis</div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600">👨‍👩‍👧 Menores</div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600">🏋️ Gimnasio</div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600">⚽ Fútbol</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Primera opción de la lista</div>
+            `
+          },
+          {
+            title: 'Paso 3: Elegir "Dormys" en el listado',
+            narration: 'Ahora veremos el listado general del club. Deslizamos un poquito y seleccionamos la opción "Dormys".',
+            screen: `
+              <div class="space-y-2">
+                <p class="text-xs font-bold text-slate-700 mb-2">← INSCRIPCIONES</p>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600 flex justify-between"><span>Actividades de Menores</span><span>›</span></div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600 flex justify-between"><span>Colonia de verano</span><span>›</span></div>
+                <div class="bg-pool-teal/15 border-2 border-pool-teal p-3 rounded-xl text-xs font-extrabold text-pool-deep flex justify-between shadow-sm">
+                  <span>Dormys</span><span>›</span>
+                </div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600 flex justify-between"><span>Fútbol Femenino</span><span>›</span></div>
+                <div class="bg-white border border-slate-200 p-2.5 rounded-xl text-xs text-slate-600 flex justify-between"><span>Golf / Hockey</span><span>›</span></div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Seleccioná "Dormys"</div>
+            `
+          },
+          {
+            title: 'Paso 4: Elegir "NATATORIO DORMYS 2026/2027"',
+            narration: 'Muy importante: elegimos el recuadro de arriba que dice "NATATORIO DORMYS 2026/2027", vigente hasta el 28 de febrero de 2027. Tené cuidado de no seleccionar el de la temporada pasada que figura más abajo.',
+            screen: `
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold text-slate-700 text-center">Dormys</p>
+                <div class="bg-white border-2 border-emerald-500 p-3 rounded-xl shadow-md">
+                  <p class="text-[11px] font-extrabold text-pool-deep">NATATORIO DORMYS 2026/2027</p>
+                  <p class="text-[10px] text-slate-600 mt-0.5">Temporada 2026 / 2027 • 08:00 a 20:00 hs.</p>
+                  <p class="text-[10px] font-bold text-emerald-700 mt-1">Inscripción abierta hasta 28/02/2027</p>
+                </div>
+                <div class="bg-slate-200/70 border border-red-300 p-2.5 rounded-xl opacity-60">
+                  <p class="text-[10px] font-bold text-slate-600">NATATORIO DORMYS (2025/2026)</p>
+                  <p class="text-[9px] text-red-700">⚠️ Temporada anterior - No seleccionar</p>
+                </div>
+              </div>
+              <div class="text-center text-[11px] text-emerald-700 font-bold">Elegí la tarjeta superior 2026/2027</div>
+            `
+          },
+          {
+            title: 'Paso 5: Aceptar Reglamento y Continuar',
+            narration: 'Se abrirá una ventana con las fechas del período de inscripción. Marcamos la casilla "He leído y acepto el reglamento y los términos y condiciones" y luego tocamos "Continuar".',
+            screen: `
+              <div class="bg-white border border-slate-300 rounded-2xl p-3.5 shadow-lg space-y-3 my-auto">
+                <p class="text-xs font-extrabold text-pool-deep">NATATORIO DORMYS 2026/2027</p>
+                <p class="text-[11px] text-slate-600">Período de inscripciones:<br/>Desde: 02/12/2026 • Hasta: 28/02/2027</p>
+                <label class="flex items-start gap-2 text-[11px] font-semibold text-pool-teal bg-pool-light/50 p-2 rounded-lg">
+                  <input type="checkbox" checked readonly class="mt-0.5 accent-pool-teal" />
+                  <span>He leído y acepto el reglamento y los términos y condiciones</span>
+                </label>
+                <div class="w-full py-2 rounded-lg bg-pool-teal text-white text-center text-xs font-bold">Continuar</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Tildar aceptación y presionar Continuar</div>
+            `
+          },
+          {
+            title: 'Paso 6: Seleccionar Integrante del Grupo Familiar',
+            narration: 'En esta pantalla aparece todo nuestro grupo familiar vinculado a la unidad. Tocamos sobre cada familiar que queramos habilitar para abrir su ficha.',
+            screen: `
+              <div class="space-y-2">
+                <div class="bg-pool-teal text-white p-2.5 rounded-xl text-[10px] font-bold">
+                  NATATORIO DORMYS 2026/2027<br/><span class="font-normal">Horario de 08:00 a 20:00 hs.</span>
+                </div>
+                <p class="text-[11px] font-bold text-slate-700">Inscribir familiar:</p>
+                <div class="bg-white p-2.5 rounded-xl border-2 border-pool-teal flex items-center justify-between text-xs font-bold">
+                  <span>☑️ TITULAR / FAMILIAR</span>
+                  <span class="px-2 py-1 rounded bg-pool-teal text-white text-[10px]">🧳</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                  <span>☑️ CÓNYUGE / HIJOS</span>
+                  <span class="px-2 py-1 rounded bg-pool-teal text-white text-[10px]">🧳</span>
+                </div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Seleccioná cada familiar a anotar</div>
+            `
+          },
+          {
+            title: 'Paso 7: Confirmar Inscripción en Grupo Pileta',
+            narration: 'Revisamos que el nombre y documento estén correctos. Dejamos seleccionada la opción "Grupo Pileta" y presionamos el botón azul "Confirmar inscripción".',
+            screen: `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-2.5 text-xs">
+                <p class="font-bold text-pool-deep border-b pb-1">Formulario de inscripción</p>
+                <div class="text-[11px] text-slate-600">
+                  <p><strong>Nombre y Apellido:</strong> Verificado ✓</p>
+                  <p><strong>Documento:</strong> Verificado ✓</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold text-slate-500">Seleccione una opción:</p>
+                  <div class="border border-slate-300 rounded-lg p-2 text-[11px] font-semibold bg-slate-50">Grupo Pileta - Seleccionar ▾</div>
+                </div>
+                <div class="w-full py-2 rounded-lg bg-pool-teal text-white text-center font-bold shadow">Confirmar inscripción</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Presioná "Confirmar inscripción"</div>
+            `
+          },
+          {
+            title: 'Paso 8: Elegir Paquete "Propietario ($0)" y Comprar',
+            narration: 'Para finalizar, en "Comprar paquete" elegimos "Temporada - Propietario / Inq ANUAL - $0" y tocamos "Comprar". ¡Listo! El pase de temporada ya queda activo sin cargo.',
+            screen: `
+              <div class="space-y-2.5">
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                  <p class="text-[11px] font-bold text-slate-700">Comprar paquete</p>
+                  <div class="border border-pool-teal rounded-lg p-2 text-[10px] font-bold text-pool-deep bg-pool-light/40">
+                    Temporada - Propietario / Inq ANUAL - $0 ▾
+                  </div>
+                  <div class="w-full py-1.5 rounded-lg bg-pool-teal text-white text-center text-xs font-bold">Comprar</div>
+                </div>
+                <div class="bg-emerald-600 text-white p-2.5 rounded-xl text-center text-[11px] font-bold shadow">
+                  ✓ Se compró el paquete de forma correcta
+                </div>
+              </div>
+              <div class="text-center text-[11px] text-emerald-700 font-bold">¡Inscripción familiar completada!</div>
+            `
+          }
+        ]
+      },
+      2: {
+        badge: 'Tutorial 2 de 2 • Invitados',
+        title: 'Inscribir un Invitado y Seleccionar Paquete',
+        subtitle: 'Alta por DNI y compra de pase Diario, Quincenal, Mensual o Temporada.',
+        steps: [
+          {
+            title: 'Paso 1: Ingresar a Natatorio Dormys 2026/2027',
+            narration: 'Para dar de alta un invitado, entramos en Open Key a Deportes y Actividades, luego a Inscripciones, elegimos Dormys y tocamos en "NATATORIO DORMYS 2026/2027".',
+            screen: `
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold text-slate-700 text-center">Actividades • Dormys</p>
+                <div class="bg-white border-2 border-emerald-500 p-3 rounded-xl shadow">
+                  <p class="text-[11px] font-extrabold text-pool-deep">NATATORIO DORMYS 2026/2027</p>
+                  <p class="text-[10px] text-slate-600 mt-0.5">USO EXCLUSIVO PROPIETARIOS O INQUILINOS</p>
+                  <p class="text-[10px] text-emerald-700 font-bold mt-1">Desde: 06/12/2026 • Hasta: 28/02/2027</p>
+                </div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Ingresá a la temporada 2026/2027</div>
+            `
+          },
+          {
+            title: 'Paso 2: Aceptar Términos y Condiciones',
+            narration: 'Al igual que antes, tildamos "He leído y acepto el reglamento y los términos y condiciones" y tocamos "Continuar".',
+            screen: `
+              <div class="bg-white border border-slate-300 rounded-2xl p-3.5 shadow space-y-3 my-auto">
+                <p class="text-xs font-extrabold text-pool-deep">NATATORIO DORMYS 2026/2027</p>
+                <label class="flex items-start gap-2 text-[11px] font-semibold text-pool-teal bg-pool-light/50 p-2 rounded-lg">
+                  <input type="checkbox" checked readonly class="mt-0.5 accent-pool-teal" />
+                  <span>He leído y acepto el reglamento y los términos y condiciones</span>
+                </label>
+                <div class="w-full py-2 rounded-lg bg-pool-teal text-white text-center text-xs font-bold">Continuar</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Confirmar términos para avanzar</div>
+            `
+          },
+          {
+            title: 'Paso 3: Ir abajo hasta "Inscribir invitado" y cargar DNI',
+            narration: 'Deslizamos la pantalla hacia abajo hasta encontrar el bloque "Inscribir invitado". Escribimos el número de DNI sin puntos y presionamos "Buscar".',
+            screen: `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                <p class="text-xs font-extrabold text-pool-deep">Inscribir invitado:</p>
+                <div class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px] bg-slate-50">DNI ▾</div>
+                <div class="border-2 border-pool-teal rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold text-pool-deep">23456789</div>
+                <div class="w-full py-2 rounded-lg bg-pool-teal text-white text-center text-xs font-bold shadow">🔍 Buscar</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Ingresá el DNI sin puntos y tocá Buscar</div>
+            `
+          },
+          {
+            title: 'Paso 4: Completar Nombre y Apellido del Invitado',
+            narration: 'Se despliega el formulario de alta. Completamos el Nombre y el Apellido del invitado —el teléfono y la fecha son opcionales— y tocamos "Confirmar inscripción".',
+            screen: `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
+                <p class="font-bold text-pool-deep border-b pb-1">Formulario de inscripción</p>
+                <div>
+                  <span class="text-[10px] text-slate-500">Nombre (*):</span>
+                  <div class="border border-pool-teal rounded px-2 py-1 text-[11px] font-bold">Laura</div>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500">Apellido (*):</span>
+                  <div class="border border-pool-teal rounded px-2 py-1 text-[11px] font-bold">Lopez</div>
+                </div>
+                <p class="text-[10px] text-slate-400">Teléfono y fecha son opcionales</p>
+                <div class="w-full py-2 rounded-lg bg-pool-teal text-white text-center font-bold shadow">Confirmar inscripción</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Completá Nombre y Apellido y confirmá</div>
+            `
+          },
+          {
+            title: 'Paso 5: Seleccionar el Paquete Correspondiente',
+            narration: 'Ahora elegimos el paquete según nuestra categoría, ya sea Propietario o Inquilino Anual, o bien Inquilino de Temporada, y la duración deseada: Diario, Quincenal, Mensual o Temporada.',
+            screen: `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-1.5 text-[10px]">
+                <p class="text-xs font-bold text-pool-deep mb-1">Seleccione un paquete:</p>
+                <div class="p-1.5 rounded bg-slate-50 border">TEMPORADA - Inv. PROP/Inq ANUAL - $737000</div>
+                <div class="p-1.5 rounded bg-slate-50 border">MENSUAL - Inv. PROP/Inq ANUAL - $388000</div>
+                <div class="p-1.5 rounded bg-pool-light border-2 border-pool-teal font-bold text-pool-deep">QUINCENA - Inv. PROP/Inq ANUAL - $214000</div>
+                <div class="p-1.5 rounded bg-slate-50 border">DIARIO (Lun a Jue) Inv. PROP/Inq - $20000</div>
+                <div class="p-1.5 rounded bg-slate-50 border">DIARIO (Vie a Dom y Fer) Inv. - $30000</div>
+              </div>
+              <div class="text-center text-[11px] text-pool-teal font-bold">Elegí categoría y duración del pase</div>
+            `
+          },
+          {
+            title: 'Paso 6: Presionar "Comprar" y Verificar Vigencia',
+            narration: 'Tocamos "Comprar" y en "Paquetes activos" confirmamos la fecha de vencimiento del pase. El importe se debitará por expensas, y si querés sumar otro invitado solo volvés atrás y repetís estos pasos.',
+            screen: `
+              <div class="space-y-2.5">
+                <div class="bg-white p-3 rounded-xl border border-slate-200 text-[11px] space-y-1">
+                  <p class="font-bold text-slate-500 uppercase text-[10px]">Paquetes activos</p>
+                  <p class="font-extrabold text-pool-deep">QUINCENA - Invitado de PROP/Inq ANUAL</p>
+                  <p class="text-slate-600">Precio: 214000 Pesos</p>
+                  <p class="text-slate-600">Fecha de compra: 05/12/2026</p>
+                  <p class="text-emerald-700 font-bold">Vencimiento: 19/12/2026</p>
+                </div>
+                <div class="bg-emerald-600 text-white p-2.5 rounded-xl text-center text-[11px] font-bold shadow">
+                  ✓ Se compró el paquete de forma correcta
+                </div>
+              </div>
+              <div class="text-center text-[11px] text-emerald-700 font-bold">¡Invitado habilitado correctamente!</div>
+            `
+          }
+        ]
+      }
+    };
+
+    let currentTutId = 1;
+    let currentStepIdx = 0;
+    let autoPlayInterval = null;
+    let isAudioEnabled = true;
+    let speechPhraseTimeout = null;
+    let speechSessionId = 0;
+    let availableSpanishVoices = [];
+
+    function scoreSpanishVoice(voice) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      if (!lang.startsWith('es')) return -1;
+
+      let score = 10;
+      if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 60;
+      if (name.includes('google')) score += 45;
+      if (name.includes('elena') || name.includes('tomas') || name.includes('dalia') || name.includes('sabina') || name.includes('paulina') || name.includes('mónica') || name.includes('monica') || name.includes('sofia') || name.includes('camila')) score += 35;
+      if (lang.includes('es-ar') || lang.includes('es-419') || lang.includes('es-mx') || lang.includes('es-us')) score += 20;
+      if (voice.localService === false) score += 10;
+      return score;
+    }
+
+    function populateSpanishVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const esVoices = voices
+        .filter(v => (v.lang || '').toLowerCase().startsWith('es'))
+        .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
+
+      availableSpanishVoices = esVoices;
+      const selectEl = document.getElementById('voice-select');
+      if (!selectEl) return;
+
+      const prevValue = selectEl.value;
+      selectEl.innerHTML = '<option value="">Voz Natural Sugerida</option>';
+      esVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        const cleanLabel = v.name.replace('Microsoft ', '').replace(' Online (Natural)', ' (Natural)').replace('Google ', 'Google ');
+        opt.textContent = `${cleanLabel} (${v.lang})`;
+        if (idx === 0 && !prevValue) {
+          opt.selected = true;
+        }
+        selectEl.appendChild(opt);
+      });
+      if (prevValue) selectEl.value = prevValue;
+    }
+
+    if ('speechSynthesis' in window) {
+      populateSpanishVoices();
+      window.speechSynthesis.onvoiceschanged = populateSpanishVoices;
+    }
+
+    function getSelectedVoice() {
+      if (!availableSpanishVoices.length) populateSpanishVoices();
+      const selectEl = document.getElementById('voice-select');
+      const chosenName = selectEl ? selectEl.value : '';
+      if (chosenName) {
+        const found = availableSpanishVoices.find(v => v.name === chosenName);
+        if (found) return found;
+      }
+      return availableSpanishVoices[0] || null;
+    }
+
+    function onVoiceChange() {
+      if (isAudioEnabled) {
+        speakCurrentStep();
+      }
+    }
+
+    function updateSpeakerUI(isSpeaking = false) {
+      const btn = document.getElementById('btn-speaker');
+      const iconOn = document.getElementById('speaker-icon-on');
+      const iconOff = document.getElementById('speaker-icon-off');
+      const badge = document.getElementById('audio-status-badge');
+      const dot = document.getElementById('audio-wave-dot');
+      const statusText = document.getElementById('audio-status-text');
+
+      if (!btn || !iconOn || !iconOff || !badge || !dot || !statusText) return;
+
+      if (isAudioEnabled) {
+        btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+        btn.classList.add('bg-pool-teal', 'hover:bg-pool-deep');
+        iconOn.classList.remove('hidden');
+        iconOff.classList.add('hidden');
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition';
+        dot.className = isSpeaking ? 'w-2 h-2 rounded-full bg-emerald-600 animate-ping' : 'w-2 h-2 rounded-full bg-emerald-600';
+        statusText.textContent = isSpeaking ? 'Hablando...' : 'Voz activa';
+      } else {
+        btn.classList.remove('bg-pool-teal', 'hover:bg-pool-deep');
+        btn.classList.add('bg-slate-400', 'hover:bg-slate-500');
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700 border border-slate-300 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        statusText.textContent = 'Silenciado';
+      }
+    }
+
+    function stopSpeech() {
+      speechSessionId++;
+      if (speechPhraseTimeout) {
+        clearTimeout(speechPhraseTimeout);
+        speechPhraseTimeout = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateSpeakerUI(false);
+    }
+
+    function splitIntoNaturalPhrases(text) {
+      // Divide en oraciones o cláusulas cortas para lograr cadencia conversacional humana
+      const rawParts = text
+        .replace(/([.!?])\s+/g, '$1|')
+        .replace(/([;—])\s+/g, '$1|')
+        .split('|')
+        .map(s => s.trim())
+        .filter(Boolean);
+      return rawParts.length ? rawParts : [text];
+    }
+
+    function speakCurrentStep(onCompleteCallback = null) {
+      const localPlayer = document.getElementById('local-video-player');
+      const localWrapper = document.getElementById('local-video-wrapper');
+      const isLocalVisible = localWrapper && !localWrapper.classList.contains('hidden');
+
+      if (isLocalVisible && localPlayer) {
+        localPlayer.muted = !isAudioEnabled;
+        updateSpeakerUI(isAudioEnabled && !localPlayer.paused);
+        return;
+      }
+
+      if (!isAudioEnabled) {
+        stopSpeech();
+        if (onCompleteCallback) onCompleteCallback();
+        return;
+      }
+
+      if (!('speechSynthesis' in window)) {
+        updateSpeakerUI(false);
+        if (onCompleteCallback) onCompleteCallback();
+        return;
+      }
+
+      stopSpeech();
+      const currentSession = speechSessionId;
+      const text = TUTORIALS[currentTutId].steps[currentStepIdx].narration;
+      const phrases = splitIntoNaturalPhrases(text);
+      const selectedVoice = getSelectedVoice();
+
+      let phraseIndex = 0;
+
+      function speakNextPhrase() {
+        if (currentSession !== speechSessionId || !isAudioEnabled) return;
+        if (phraseIndex >= phrases.length) {
+          updateSpeakerUI(false);
+          if (onCompleteCallback) onCompleteCallback();
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(phrases[phraseIndex]);
+        utterance.lang = selectedVoice ? selectedVoice.lang : 'es-AR';
+        if (selectedVoice) utterance.voice = selectedVoice;
+        utterance.rate = 0.97;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+
+        utterance.onstart = () => {
+          if (currentSession === speechSessionId) updateSpeakerUI(true);
+        };
+
+        utterance.onend = () => {
+          if (currentSession !== speechSessionId) return;
+          phraseIndex++;
+          if (phraseIndex < phrases.length) {
+            // Pausa respiratoria natural de 230ms entre oraciones
+            speechPhraseTimeout = setTimeout(speakNextPhrase, 230);
+          } else {
+            updateSpeakerUI(false);
+            if (onCompleteCallback) onCompleteCallback();
+          }
+        };
+
+        utterance.onerror = () => {
+          if (currentSession !== speechSessionId) return;
+          updateSpeakerUI(false);
+          if (onCompleteCallback) onCompleteCallback();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextPhrase();
+    }
+
+    function toggleAudioNarration() {
+      isAudioEnabled = !isAudioEnabled;
+      const localPlayer = document.getElementById('local-video-player');
+      const localWrapper = document.getElementById('local-video-wrapper');
+      const isLocalVisible = localWrapper && !localWrapper.classList.contains('hidden');
+
+      if (isLocalVisible && localPlayer) {
+        localPlayer.muted = !isAudioEnabled;
+        updateSpeakerUI(isAudioEnabled);
+        return;
+      }
+
+      if (isAudioEnabled) {
+        speakCurrentStep();
+      } else {
+        stopSpeech();
+      }
+    }
+
+    function renderTutorial(shouldSpeak = false) {
+      const tut = TUTORIALS[currentTutId];
+      const step = tut.steps[currentStepIdx];
+
+      document.getElementById('tut-badge').textContent = tut.badge;
+      document.getElementById('tut-title').textContent = tut.title;
+      document.getElementById('tut-subtitle').textContent = tut.subtitle;
+      document.getElementById('tut-step-counter').textContent = `Paso ${currentStepIdx + 1} de ${tut.steps.length}`;
+      document.getElementById('tut-narration').textContent = step.narration;
+      document.getElementById('phone-screen-content').innerHTML = step.screen;
+
+      const progressPct = ((currentStepIdx + 1) / tut.steps.length) * 100;
+      document.getElementById('tut-progress-bar').style.width = `${progressPct}%`;
+
+      // Render lista de pasos
+      const listEl = document.getElementById('tut-steps-list');
+      listEl.innerHTML = tut.steps.map((s, idx) => {
+        const isActive = idx === currentStepIdx;
+        return `
+          <button onclick="goToStep(${idx})" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 ${
+            isActive
+              ? 'bg-pool-deep text-white border-pool-deep shadow-md'
+              : 'bg-pool-sand/70 hover:bg-pool-sand text-slate-800 border-slate-200/80'
+          }">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
+              isActive ? 'bg-pool-aqua text-pool-deep' : 'bg-slate-200 text-slate-700'
+            }">${idx + 1}</span>
+            <div>
+              <p class="font-bold text-xs sm:text-sm">${s.title}</p>
+              <p class="text-xs mt-0.5 ${isActive ? 'text-slate-200' : 'text-slate-500'}">${s.narration}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      if (shouldSpeak) {
+        speakCurrentStep();
+      }
+    }
+
+    function selectTutorial(id) {
+      stopAutoPlay();
+      stopSpeech();
+      currentTutId = id;
+      currentStepIdx = 0;
+
+      const t1 = document.getElementById('tab-tut-1');
+      const t2 = document.getElementById('tab-tut-2');
+      if (id === 1) {
+        t1.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg';
+        t2.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+      } else {
+        t2.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-pool-deep text-white shadow-lg';
+        t1.className = 'px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+      }
+      renderTutorial(true);
+    }
+
+    function goToStep(idx) {
+      stopAutoPlay();
+      currentStepIdx = idx;
+      renderTutorial(true);
+    }
+
+    function nextStep() {
+      stopAutoPlay();
+      const total = TUTORIALS[currentTutId].steps.length;
+      currentStepIdx = (currentStepIdx + 1) % total;
+      renderTutorial(true);
+    }
+
+    function prevStep() {
+      stopAutoPlay();
+      const total = TUTORIALS[currentTutId].steps.length;
+      currentStepIdx = (currentStepIdx - 1 + total) % total;
+      renderTutorial(true);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+        clearTimeout(autoPlayInterval);
+        autoPlayInterval = null;
+      }
+      document.getElementById('label-autoplay').textContent = 'Reproducir Guía';
+    }
+
+    function advanceGuidedPlayback() {
+      if (!autoPlayInterval) return;
+      const total = TUTORIALS[currentTutId].steps.length;
+      if (currentStepIdx < total - 1) {
+        currentStepIdx++;
+        renderTutorial(false);
+        if (isAudioEnabled && 'speechSynthesis' in window) {
+          speakCurrentStep(() => {
+            if (autoPlayInterval) {
+              autoPlayInterval = setTimeout(advanceGuidedPlayback, 900);
+            }
+          });
+        } else {
+          autoPlayInterval = setTimeout(advanceGuidedPlayback, 3800);
+        }
+      } else {
+        stopAutoPlay();
+      }
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayInterval) {
+        stopAutoPlay();
+        stopSpeech();
+      } else {
+        document.getElementById('label-autoplay').textContent = 'Pausar Guía';
+        autoPlayInterval = true;
+        renderTutorial(false);
+        if (isAudioEnabled && 'speechSynthesis' in window) {
+          speakCurrentStep(() => {
+            if (autoPlayInterval) {
+              autoPlayInterval = setTimeout(advanceGuidedPlayback, 900);
+            }
+          });
+        } else {
+          autoPlayInterval = setTimeout(advanceGuidedPlayback, 3800);
+        }
+      }
+    }
+
+    // Carga opcional de video MP4 local (video_1.mp4 / video_2.mp4)
+    document.getElementById('local-video-input').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      stopAutoPlay();
+      stopSpeech();
+      const url = URL.createObjectURL(file);
+      const player = document.getElementById('local-video-player');
+      player.src = url;
+      player.muted = !isAudioEnabled;
+      document.getElementById('local-video-name').textContent = file.name;
+      document.getElementById('phone-simulator').classList.add('hidden');
+      document.getElementById('local-video-wrapper').classList.remove('hidden');
+      player.play();
+      updateSpeakerUI(isAudioEnabled);
+    });
+
+    function closeLocalVideo() {
+      const player = document.getElementById('local-video-player');
+      player.pause();
+      player.src = '';
+      document.getElementById('local-video-wrapper').classList.add('hidden');
+      document.getElementById('phone-simulator').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 5. REGLAMENTO INTERACTIVO CON FILTROS Y BÚSQUEDA
+    // ==========================================
+    const RULES_DATA = [
+      {
+        cat: 'ingreso',
+        badge: 'Ingreso y Expensas',
+        title: 'Habilitación y Estado de Cuenta',
+        text: 'Podrán hacer uso de la pileta los socios propietarios, inquilinos e invitados cuya unidad funcional no deberá mantener una mora de más de 2 meses en sus expensas según lo establece el Reglamento Interno del CCLM.'
+      },
+      {
+        cat: 'ingreso',
+        badge: 'Ingreso y Carnet',
+        title: 'Entrega de Carnet al Guardavida',
+        text: 'Los carnets de natación (o cualquier otro elemento que lo reemplace), en los que constarán los datos del asociado y el control médico del estado sanitario del titular, deberán ser entregados al guardavida para poder ingresar al natatorio.'
+      },
+      {
+        cat: 'ingreso',
+        badge: 'Revisación Médica',
+        title: 'Control Médico Oficial Obligatorio',
+        text: 'La revisación médica reglamentaria es obligatoria para todos los concurrentes, debe ser efectuada por los médicos designados a tal efecto y regirá hasta la finalización del día fijado en el carnet y/o certificación médica.'
+      },
+      {
+        cat: 'ingreso',
+        badge: 'Salud Dermatológica',
+        title: 'Restricción por Afecciones en la Piel',
+        text: 'El socio de cualquier categoría que, aún teniendo aprobada la revisación médica, presente granos, erupciones en la piel, curaciones, vendajes, heridas, etc., no podrá hacer uso del natatorio.'
+      },
+      {
+        cat: 'higiene',
+        badge: 'Higiene Obligatoria',
+        title: 'Baño Higiénico Antes de Ingresar',
+        text: 'Es obligatorio el baño higiénico antes de entrar al recinto del natatorio (aunque solamente se pretenda tomar sol), previo a la revisación médica, y cada vez que el socio salga del recinto y vuelva a entrar.'
+      },
+      {
+        cat: 'higiene',
+        badge: 'Vestimenta y Gorra',
+        title: 'Indumentaria y Uso de Gorra de Baño',
+        text: 'Los asociados deberán usar vestimenta que no ofenda a la moral y las buenas costumbres. En caso de tener cabello largo, deberán utilizar gorra para bañarse. Si ingresan al agua con remeras, deben ser las adecuadas.'
+      },
+      {
+        cat: 'mesas',
+        badge: 'Sillas y Reposeras',
+        title: 'Hasta 1 Silla o Reposera Propia',
+        text: 'Los asociados podrán utilizar sillas y/o reposeras de su propiedad (hasta una por asociado con carnet), no haciéndose responsable la Institución de eventuales deterioros o sustracciones.'
+      },
+      {
+        cat: 'mesas',
+        badge: 'Asignación de Mesas',
+        title: 'Orden de Llegada y Reposeras por Mesa',
+        text: 'No está permitido reservar mesa o reposera dejando toallas, bolsos o elementos personales; se ocupan a medida que se ingresa. A cada mesa le corresponde una reposera y quien ocupe la mesa puede solicitarla si fue tomada.'
+      },
+      {
+        cat: 'prohibiciones',
+        badge: 'Seguridad Acuática',
+        title: 'Presencia Obligatoria del Guardavida',
+        text: 'Está estrictamente prohibido ingresar al natatorio si no se encuentra presente el guardavidas correspondiente.'
+      },
+      {
+        cat: 'prohibiciones',
+        badge: 'Cuidado del Agua',
+        title: 'Cremas, Bronceadores y Colchonetas',
+        text: 'No está permitido el uso de cosméticos, cremas y bronceadores (exceptuando pantallas solares), ni el uso de colchones neumáticos y colchonetas de cualquier tipo. Solo se permiten pequeños bolsos de mano.'
+      },
+      {
+        cat: 'prohibiciones',
+        badge: 'Alimentos y Bebidas',
+        title: 'Consumo Permitido en el Recinto',
+        text: 'Queda prohibido fumar y tomar bebidas o alimentos dentro del recinto, excepto agua mineral en envase plástico y mate teniendo especial cuidado en apoyar el termo contra el cerco perimetral.'
+      },
+      {
+        cat: 'prohibiciones',
+        badge: 'Convivencia y Sonido',
+        title: 'Juegos, Pelotas y Equipos de Audio',
+        text: 'No se permitirán juegos de mano, con pelotas u otros objetos, correr o luchar. Tampoco se permite el uso de equipos de audio, excepto que sean escuchados mediante auriculares.'
+      },
+      {
+        cat: 'sanciones',
+        badge: 'Autoridad y Disciplina',
+        title: 'Facultades de Guardavidas y Sanciones',
+        text: 'Encargados y guardavidas están autorizados a prohibir el ingreso ante incumplimientos y elevar informe a Secretaría para la Comisión de Reglamento y Disciplina. La violación conlleva sanciones disciplinarias.'
+      },
+      {
+        cat: 'sanciones',
+        badge: 'Marco Legal',
+        title: 'Disposiciones del Ministerio de Salud',
+        text: 'Todo usuario sin distinción de sexo o edad tiene la obligación de conocer y acatar este reglamento aprobado por la Comisión Interna Dormys y dictado por el Ministerio de Salud y Acción Social.'
+      }
+    ];
+
+    let activeRuleCat = 'all';
+
+    function renderRules() {
+      const query = document.getElementById('rules-search').value.toLowerCase().trim();
+      const filtered = RULES_DATA.filter(r => {
+        const matchCat = activeRuleCat === 'all' || r.cat === activeRuleCat;
+        const matchText = !query || r.title.toLowerCase().includes(query) || r.text.toLowerCase().includes(query) || r.badge.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById('rules-grid');
+      const empty = document.getElementById('rules-empty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(r => `
+        <article class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between hover:border-pool-aqua/50 transition">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-pool-aqua/20 text-pool-aqua text-[11px] font-bold uppercase tracking-wide mb-2.5">
+              ${r.badge}
+            </span>
+            <h3 class="font-display font-bold text-lg text-white mb-2">${r.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${r.text}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.rule-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rule-filter-btn').forEach(b => {
+          b.className = 'rule-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition';
+        });
+        btn.className = 'rule-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pool-aqua text-pool-deep transition';
+        activeRuleCat = btn.dataset.cat;
+        renderRules();
+      });
+    });
+
+    document.getElementById('rules-search').addEventListener('input', renderRules);
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCalculator();
+      updatePrintableSheet();
+      renderTutorial();
+      renderRules();
+    });
+  </script>
+</body>
+</html>
