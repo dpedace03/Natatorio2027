@@ -26,6 +26,46 @@
       background-color: #cbd5e1;
       border-radius: 9999px;
     }
+    @keyframes floatDrop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes speakMouth {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1.15); }
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    .gotita-float {
+      animation: floatDrop 3.2s ease-in-out infinite;
+    }
+    .gotita-ripple {
+      opacity: 0;
+      transform-origin: center;
+    }
+    .is-speaking .gotita-ripple {
+      animation: rippleOut 1.4s ease-out infinite;
+    }
+    .is-speaking .gotita-mouth-open {
+      display: block;
+      transform-origin: center 74px;
+      animation: speakMouth 0.28s ease-in-out infinite;
+    }
+    .is-speaking .gotita-mouth-smile {
+      display: none;
+    }
+    .gotita-mouth-open {
+      display: none;
+    }
+    @keyframes listenPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    .is-listening .gotita-listen-ring {
+      animation: listenPulse 1.1s ease-out infinite;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -77,15 +117,63 @@
     <!-- TAB 1: ASISTENTE / PREGUNTAS -->
     <section id="panel-assistant" class="space-y-4">
       <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-        <!-- Info Banner -->
-        <div class="bg-sky-50 border-b border-sky-100 px-4 py-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 text-xs sm:text-sm text-sky-900">
-            <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0"></i>
-            <span>Respondo únicamente con el Reglamento Oficial y la Planilla de Temporada 2026–2027. Si un dato no figura, te lo indicaré expresamente.</span>
+        <!-- Gotita Avatar + Controls Header -->
+        <div class="bg-gradient-to-r from-sky-50 via-cyan-50 to-teal-50 border-b border-sky-100 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Animated SVG Water Droplet Avatar -->
+            <div id="gotita-avatar" class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-16 h-16 overflow-visible" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="55%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#0f766e" />
+                  </linearGradient>
+                </defs>
+                <!-- Speaking Ripples -->
+                <circle cx="60" cy="66" r="44" fill="none" stroke="#0ea5e9" stroke-width="2.5" class="gotita-ripple" />
+                <g class="gotita-float">
+                  <!-- Droplet Body -->
+                  <path d="M60 12 C60 12 24 52 24 76 C24 95.88 40.12 110 60 110 C79.88 110 96 95.88 96 76 C96 52 60 12 60 12 Z" fill="url(#dropGrad)" stroke="#0369a1" stroke-width="2" />
+                  <!-- Water Shine -->
+                  <path d="M43 52 C37 61 35 71 37 80" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+                  <!-- Eyes -->
+                  <circle cx="47" cy="68" r="4.5" fill="#0f172a" />
+                  <circle cx="73" cy="68" r="4.5" fill="#0f172a" />
+                  <circle cx="48.5" cy="66.5" r="1.5" fill="#ffffff" />
+                  <circle cx="74.5" cy="66.5" r="1.5" fill="#ffffff" />
+                  <!-- Cheeks -->
+                  <ellipse cx="39" cy="76" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.65" />
+                  <ellipse cx="81" cy="76" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.65" />
+                  <!-- Smile (idle) -->
+                  <path d="M51 80 Q60 88 69 80" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" class="gotita-mouth-smile" />
+                  <!-- Open Mouth (speaking) -->
+                  <ellipse cx="60" cy="82" rx="7" ry="5.5" fill="#0f172a" class="gotita-mouth-open" />
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-bold text-slate-900 text-sm sm:text-base">Gotita · Asistente del Natatorio</h2>
+                <span id="gotita-status" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Lista para responder</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5 leading-snug">Pregúntame sobre el Reglamento y la Planilla 2026–2027. Puedo responder por escrito o leyendo la respuesta en voz alta.</p>
+            </div>
           </div>
-          <button id="clear-chat-btn" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded-md hover:bg-sky-100 transition shrink-0">
-            Limpiar
-          </button>
+
+          <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+            <button id="audio-mode-btn" type="button" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-700 text-white hover:bg-sky-800 transition shadow-sm" title="Activar o desactivar respuesta automática con audio">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span id="audio-mode-label">Audio: Activado</span>
+            </button>
+            <button id="stop-audio-btn" type="button" class="hidden items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 transition">
+              <i data-lucide="square" class="w-3 h-3"></i>
+              <span>Detener</span>
+            </button>
+            <button id="clear-chat-btn" type="button" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1.5 rounded-lg hover:bg-sky-100 transition">
+              Limpiar
+            </button>
+          </div>
         </div>
 
         <!-- Chat Messages -->
@@ -110,6 +198,15 @@
             placeholder="Ej: ¿A qué hora abre? ¿Cuánto sale la entrada de invitado? ¿Puedo llevar mate?"
             class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
           />
+          <button
+            id="mic-btn"
+            type="button"
+            class="hidden px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl items-center justify-center transition shrink-0"
+            title="Preguntar con tu voz"
+            aria-label="Preguntar con voz"
+          >
+            <i data-lucide="mic" class="w-4 h-4"></i>
+          </button>
           <button
             type="submit"
             class="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-xl flex items-center gap-2 transition shrink-0"
@@ -171,21 +268,6 @@
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="hover:bg-slate-50">
-                <td class="py-3 px-4 font-medium text-slate-900">Por temporada</td>
-                <td class="py-3 px-4 font-semibold text-sky-800">$ 737.000</td>
-                <td class="py-3 px-4 font-semibold text-sky-800">$ 944.000</td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="py-3 px-4 font-medium text-slate-900">Por mes</td>
-                <td class="py-3 px-4 font-semibold text-sky-800">$ 388.000</td>
-                <td class="py-3 px-4 font-semibold text-sky-800">$ 469.000</td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="py-3 px-4 font-medium text-slate-900">Por quincena</td>
-                <td class="py-3 px-4 font-semibold text-sky-800">$ 214.000</td>
-                <td class="py-3 px-4 font-semibold text-sky-800">$ 261.000</td>
-              </tr>
-              <tr class="hover:bg-slate-50">
                 <td class="py-3 px-4 font-medium text-slate-900">Por día (lunes a jueves)</td>
                 <td class="py-3 px-4 font-semibold text-sky-800">$ 20.000</td>
                 <td class="py-3 px-4 font-semibold text-sky-800">$ 24.000</td>
@@ -194,6 +276,21 @@
                 <td class="py-3 px-4 font-medium text-slate-900">Por día (viernes a domingo y feriados)</td>
                 <td class="py-3 px-4 font-semibold text-sky-800">$ 30.000</td>
                 <td class="py-3 px-4 font-semibold text-sky-800">$ 34.000 <span class="text-xs font-normal text-slate-500">(viernes a domingo)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-medium text-slate-900">Por quincena</td>
+                <td class="py-3 px-4 font-semibold text-sky-800">$ 214.000</td>
+                <td class="py-3 px-4 font-semibold text-sky-800">$ 261.000</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-medium text-slate-900">Por mes</td>
+                <td class="py-3 px-4 font-semibold text-sky-800">$ 388.000</td>
+                <td class="py-3 px-4 font-semibold text-sky-800">$ 469.000</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-medium text-slate-900">Por temporada</td>
+                <td class="py-3 px-4 font-semibold text-sky-800">$ 737.000</td>
+                <td class="py-3 px-4 font-semibold text-sky-800">$ 944.000</td>
               </tr>
             </tbody>
           </table>
@@ -301,9 +398,49 @@
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500 pb-28 sm:pb-8">
     Natatorio Dormys Houses · CCLM — Reglamento Oficial y Planilla Temporada 2026–2027
   </footer>
+
+  <!-- Floating Gotita Avatar (bottom-right) -->
+  <div id="floating-gotita-wrap" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2">
+    <div id="floating-gotita-bubble" class="hidden max-w-[240px] bg-white border border-sky-200 text-slate-800 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-2xl rounded-br-sm shadow-lg">
+      Hola ! En que te ayudo?
+    </div>
+    <button
+      id="floating-gotita-btn"
+      type="button"
+      aria-label="Hablar con Gotita, asistente del natatorio"
+      class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/90 backdrop-blur-md border-2 border-sky-200 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-sky-300"
+    >
+      <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="floatDropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="55%" stop-color="#0284c7" />
+            <stop offset="100%" stop-color="#0f766e" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="46" fill="none" stroke="#0ea5e9" stroke-width="3" class="gotita-ripple" />
+        <circle cx="60" cy="64" r="46" fill="none" stroke="#f43f5e" stroke-width="3" class="gotita-listen-ring opacity-0" />
+        <g class="gotita-float">
+          <path d="M60 10 C60 10 22 52 22 77 C22 97.5 39 112 60 112 C81 112 98 97.5 98 77 C98 52 60 10 60 10 Z" fill="url(#floatDropGrad)" stroke="#0369a1" stroke-width="2" />
+          <path d="M42 52 C36 61 34 72 36 81" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+          <circle cx="47" cy="69" r="4.8" fill="#0f172a" />
+          <circle cx="73" cy="69" r="4.8" fill="#0f172a" />
+          <circle cx="48.5" cy="67.5" r="1.6" fill="#ffffff" />
+          <circle cx="74.5" cy="67.5" r="1.6" fill="#ffffff" />
+          <ellipse cx="38.5" cy="77" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.7" />
+          <ellipse cx="81.5" cy="77" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.7" />
+          <path d="M50 81 Q60 90 70 81" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" class="gotita-mouth-smile" />
+          <ellipse cx="60" cy="83" rx="7.5" ry="5.8" fill="#0f172a" class="gotita-mouth-open" />
+        </g>
+      </svg>
+      <span id="floating-gotita-tag" class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-semibold shadow">
+        Tócame para hablar
+      </span>
+    </button>
+  </div>
 
   <script>
     // =========================================================================
@@ -331,7 +468,7 @@
         label: "Planilla 2026–2027 · Aranceles (1)",
         title: "Aranceles para invitados de Propietarios o Inquilinos permanentes (anuales)",
         category: "temporada",
-        text: "Precios vigentes a partir del 5 de diciembre de 2026 para invitados de Propietarios o Inquilinos permanentes (anuales): Por temporada $737.000; Por mes $388.000; Por quincena $214.000; Por día de lunes a jueves $20.000; De viernes a domingo y feriados $30.000. Menores de 7 años: gratis. La entrada al natatorio debe ser adquirida en la Administración del Club de Campo.",
+        text: "Precios vigentes a partir del 5 de diciembre de 2026 para invitados de Propietarios o Inquilinos permanentes (anuales): Por día de lunes a jueves $20.000; De viernes a domingo y feriados $30.000; Por quincena $214.000; Por mes $388.000; Por temporada $737.000. Menores de 7 años: gratis. La entrada al natatorio debe ser adquirida en la Administración del Club de Campo.",
         keywords: ["arancel", "aranceles", "precio", "precios", "valor", "costo", "cuanto", "sale", "entrada", "invitado", "invitados", "propietario", "permanente", "anual", "temporada", "mes", "quincena", "dia", "lunes", "jueves", "viernes", "domingo", "feriado", "feriados", "menores", "7", "gratis", "administracion"]
       },
       {
@@ -339,7 +476,7 @@
         label: "Planilla 2026–2027 · Aranceles (2)",
         title: "Aranceles para invitados de Inquilinos de temporada",
         category: "temporada",
-        text: "Precios vigentes a partir del 5 de diciembre de 2026 para invitados de inquilinos de temporada: Por temporada $944.000; Por mes $469.000; Por quincena $261.000; Por día de lunes a jueves $24.000; De viernes a domingo $34.000. Menores de 7 años: gratis. La entrada al natatorio debe ser adquirida en la Administración del Club de Campo.",
+        text: "Precios vigentes a partir del 5 de diciembre de 2026 para invitados de inquilinos de temporada: Por día de lunes a jueves $24.000; De viernes a domingo $34.000; Por quincena $261.000; Por mes $469.000; Por temporada $944.000. Menores de 7 años: gratis. La entrada al natatorio debe ser adquirida en la Administración del Club de Campo.",
         keywords: ["arancel", "aranceles", "precio", "precios", "valor", "costo", "cuanto", "sale", "entrada", "invitado", "invitados", "inquilino", "inquilinos", "temporada", "mes", "quincena", "dia", "lunes", "jueves", "viernes", "domingo", "menores", "7", "gratis", "administracion"]
       },
       {
@@ -690,6 +827,168 @@
     let activeCategory = "all";
     let fullSearchQuery = "";
     let chatHistory = [];
+    let autoAudioEnabled = false;
+    let isSpeaking = false;
+
+    function setGotitaSpeaking(speaking, customStatus) {
+      isSpeaking = speaking;
+      const avatar = document.getElementById("gotita-avatar");
+      const floatBtn = document.getElementById("floating-gotita-btn");
+      const floatTag = document.getElementById("floating-gotita-tag");
+      const statusEl = document.getElementById("gotita-status");
+      const stopBtn = document.getElementById("stop-audio-btn");
+      if (avatar) avatar.classList.toggle("is-speaking", speaking);
+      if (floatBtn) floatBtn.classList.toggle("is-speaking", speaking);
+      if (stopBtn) {
+        stopBtn.classList.toggle("hidden", !speaking);
+        stopBtn.classList.toggle("inline-flex", speaking);
+      }
+      const label = customStatus || (speaking ? "Hablando..." : "Lista para responder");
+      if (statusEl) statusEl.textContent = label;
+      if (floatTag) {
+        floatTag.textContent = customStatus || (speaking ? "Hablando..." : "Tócame para hablar");
+      }
+    }
+
+    function setFloatingBubble(text) {
+      const bubble = document.getElementById("floating-gotita-bubble");
+      if (!bubble) return;
+      if (!text) {
+        bubble.classList.add("hidden");
+      } else {
+        bubble.textContent = text;
+        bubble.classList.remove("hidden");
+      }
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      setGotitaSpeaking(false);
+    }
+
+    function humanizeForSpeech(raw) {
+      return (raw || "")
+        .replace(/CCLM/g, "el club")
+        .replace(/Planilla 2026–2027\s*·\s*/g, "la planilla de esta temporada, ")
+        .replace(/NO ESTÁ PERMITIDO:\s*/gi, "Ojo que no está permitido ")
+        .replace(/IMPORTANTE:\s*/gi, "Tené en cuenta que ")
+        .replace(/08:00 a 20:00\s*horas/gi, "8 de la mañana a 8 de la noche")
+        .replace(/\(1\)/g, "una")
+        .replace(/y\/ó/gi, "y o")
+        .replace(/s\/\s*/gi, "")
+        .replace(/\$\s*(\d+)\.000/g, "$1 mil pesos")
+        .replace(/\$/g, "pesos ")
+        .replace(/2026–2027/g, "2026 2027")
+        .replace(/[·•–—]/g, ", ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function buildSpeechText(msg) {
+      let text = msg.spokenIntro || msg.summary || "";
+      if (msg.rules && msg.rules.length > 0) {
+        const details = msg.rules.map((r, i) => {
+          const prefix = i === 0 ? "" : "Además, ";
+          return `${prefix}${r.text}`;
+        }).join(" ");
+        text += " " + details;
+      }
+      return humanizeForSpeech(text);
+    }
+
+    function pickNaturalSpanishVoice() {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const esVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("es"));
+      if (!esVoices.length) return null;
+
+      // Prefer natural/neural/Google voices first, especially es-AR / es-419 / es-US / es-ES
+      const preferredPatterns = [
+        v => /natural|neural|online/i.test(v.name) && /es-ar|argentin/i.test(v.lang + " " + v.name),
+        v => /google/i.test(v.name) && /es-419|es-us|es-ar|latino/i.test(v.lang + " " + v.name),
+        v => /natural|neural|google/i.test(v.name) && /^es/i.test(v.lang),
+        v => /elena|tomas|paulina|monica|diego|sabina|helena|laura|lucia/i.test(v.name),
+        v => /es-ar/i.test(v.lang),
+        v => /es-419|es-us|es-mx/i.test(v.lang),
+        v => /^es/i.test(v.lang)
+      ];
+
+      for (const test of preferredPatterns) {
+        const match = esVoices.find(test);
+        if (match) return match;
+      }
+      return esVoices[0];
+    }
+
+    function speakText(text, onDone) {
+      try {
+        if (!("speechSynthesis" in window) || !text) {
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+        window.speechSynthesis.cancel();
+
+        // Split into short natural sentences so speech cadence feels conversational
+        const chunks = text
+          .split(/(?<=[.!?])\s+/)
+          .map(c => c.trim())
+          .filter(Boolean);
+
+        if (!chunks.length) {
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+
+        const voice = pickNaturalSpanishVoice();
+        let index = 0;
+
+        function speakNext() {
+          if (index >= chunks.length) {
+            setGotitaSpeaking(false);
+            if (typeof onDone === "function") onDone();
+            return;
+          }
+          const utter = new SpeechSynthesisUtterance(chunks[index]);
+          utter.lang = (voice && voice.lang) ? voice.lang : "es-AR";
+          utter.rate = 0.98;
+          utter.pitch = 1.08;
+          if (voice) utter.voice = voice;
+
+          utter.onstart = () => setGotitaSpeaking(true);
+          utter.onend = () => {
+            index += 1;
+            speakNext();
+          };
+          utter.onerror = () => {
+            setGotitaSpeaking(false);
+            if (typeof onDone === "function") onDone();
+          };
+          window.speechSynthesis.speak(utter);
+        }
+
+        speakNext();
+      } catch (e) {
+        setGotitaSpeaking(false);
+        if (typeof onDone === "function") onDone();
+      }
+    }
+
+    function updateAudioModeButton() {
+      const btn = document.getElementById("audio-mode-btn");
+      const label = document.getElementById("audio-mode-label");
+      if (!btn || !label) return;
+      if (autoAudioEnabled) {
+        btn.className = "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-700 text-white hover:bg-sky-800 transition shadow-sm";
+        label.textContent = "Audio: Siempre";
+      } else {
+        btn.className = "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-100 text-sky-800 hover:bg-sky-200 transition";
+        label.textContent = "Audio: Al hablar";
+      }
+    }
 
     function escapeHtml(str) {
       return str
@@ -726,60 +1025,69 @@
       chatHistory = [
         {
           role: "bot",
-          summary: "¡Hola! Soy el asistente del Natatorio de Dormys Houses (CCLM). Puedes consultarme sobre el Reglamento Oficial y la Planilla de Temporada 2026–2027 (horarios, aranceles para invitados, grupo familiar, revisación médica, qué llevar y qué está prohibido).",
+          summary: "¡Hola! Soy Gotita, tu asistente de la pile de Dormys Houses. Preguntame lo que necesites sobre horarios, entradas de invitados, grupo familiar, revisación médica o qué se puede llevar.",
           rules: []
         }
       ];
       renderChat();
     }
 
-    function handleQuestionSubmit(questionText) {
+    function handleQuestionSubmit(questionText, options = {}) {
       const q = questionText.trim();
       if (!q) return;
+      const fromVoice = Boolean(options.fromVoice);
 
-      chatHistory.push({ role: "user", text: q });
+      chatHistory.push({ role: "user", text: q, fromVoice });
       const result = searchRulesForQuestion(q);
 
       if (result.emptyQuery) {
         chatHistory.push({
           role: "bot",
-          summary: "Por favor, escribe una consulta más específica (por ejemplo: horario, aranceles, grupo familiar, mate, invitados, expensas, revisación médica o reposeras).",
+          summary: "Contame un poquito más qué querés saber: por ejemplo horarios, precios de invitados, grupo familiar, mate, expensas o revisación médica.",
           rules: []
         });
       } else if (result.uncovered) {
         chatHistory.push({
           role: "bot",
           notFound: true,
-          summary: `Ni el Reglamento Oficial ni la Planilla 2026–2027 especifican ${result.uncovered}. Para ese dato puntual, te recomiendo consultar con la Administración del Club de Campo.`,
+          summary: `Mmm, ${result.uncovered} no figura ni en el reglamento ni en la planilla de esta temporada. Para confirmarlo, te conviene consultar directo en la Administración del club.`,
           rules: []
         });
       } else if (result.matches.length === 0) {
         chatHistory.push({
           role: "bot",
           notFound: true,
-          summary: "No encontré ese tema en el Reglamento Oficial ni en la Planilla de Temporada 2026–2027. Te recomiendo consultar directamente con la Administración del Club de Campo o los encargados del natatorio.",
+          summary: "Ese tema puntual no aparece en el reglamento ni en la planilla de esta temporada. Si querés asegurarte, consultalo directo con la Administración o con los encargados de la pile.",
           rules: []
         });
       } else {
         const refs = result.matches.map(r => r.label).join(", ");
         chatHistory.push({
           role: "bot",
-          summary: `Según la documentación oficial (${refs}), esto es lo que aplica a tu consulta:`,
+          summary: `¡Dale, te cuento! Según ${refs}, esto es lo que aplica:`,
+          spokenIntro: `¡Dale, te cuento!`,
           rules: result.matches
         });
       }
 
       renderChat();
+      const lastMsg = chatHistory[chatHistory.length - 1];
+      if ((fromVoice || autoAudioEnabled) && lastMsg && lastMsg.role === "bot") {
+        speakText(buildSpeechText(lastMsg));
+      }
     }
 
     function renderChat() {
       const container = document.getElementById("chat-messages");
-      container.innerHTML = chatHistory.map(msg => {
+      container.innerHTML = chatHistory.map((msg, idx) => {
         if (msg.role === "user") {
+          const micBadge = msg.fromVoice
+            ? '<i data-lucide="mic" class="w-3.5 h-3.5 inline-block mr-1.5 opacity-85 align-text-bottom"></i>'
+            : "";
           return `
             <div class="flex justify-end">
               <div class="max-w-[85%] sm:max-w-[75%] bg-sky-700 text-white px-4 py-2.5 rounded-2xl rounded-br-sm text-sm shadow-sm">
-                ${escapeHtml(msg.text)}
+                ${micBadge}${escapeHtml(msg.text)}
               </div>
             </div>
           `;
@@ -809,13 +1117,29 @@
         return `
           <div class="flex justify-start">
             <div class="max-w-[92%] sm:max-w-[85%] border ${badgeClass} px-4 py-3 rounded-2xl rounded-bl-sm text-sm shadow-sm">
-              <p class="leading-relaxed">${escapeHtml(msg.summary)}</p>
+              <div class="flex items-start justify-between gap-3">
+                <p class="leading-relaxed">${escapeHtml(msg.summary)}</p>
+                <button type="button" data-msg-idx="${idx}" class="speak-msg-btn shrink-0 inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2 py-1 rounded-md transition" title="Escuchar respuesta">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Escuchar</span>
+                </button>
+              </div>
               ${rulesHtml}
             </div>
           </div>
         `;
       }).join("");
 
+      container.querySelectorAll(".speak-msg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const msg = chatHistory[Number(btn.dataset.msgIdx)];
+          if (msg) speakText(buildSpeechText(msg));
+        });
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
       container.scrollTop = container.scrollHeight;
     }
 
@@ -934,6 +1258,12 @@
       if (window.lucide) {
         lucide.createIcons();
       }
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => setTab(btn.dataset.tab));
@@ -947,7 +1277,105 @@
         handleQuestionSubmit(val);
       });
 
-      document.getElementById("clear-chat-btn").addEventListener("click", initWelcomeChat);
+      document.getElementById("clear-chat-btn").addEventListener("click", () => {
+        stopSpeech();
+        initWelcomeChat();
+      });
+
+      document.getElementById("audio-mode-btn").addEventListener("click", () => {
+        autoAudioEnabled = !autoAudioEnabled;
+        if (!autoAudioEnabled) stopSpeech();
+        updateAudioModeButton();
+      });
+
+      document.getElementById("stop-audio-btn").addEventListener("click", stopSpeech);
+      updateAudioModeButton();
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById("mic-btn");
+      const floatBtn = document.getElementById("floating-gotita-btn");
+      let recognition = null;
+      let isListening = false;
+
+      function startListening() {
+        if (!recognition) {
+          const input = document.getElementById("question-input");
+          if (input) input.focus();
+          return;
+        }
+        if (isListening) return;
+        try {
+          recognition.start();
+          isListening = true;
+          setGotitaSpeaking(false, "Escuchando...");
+          if (floatBtn) floatBtn.classList.add("is-listening");
+          if (micBtn) micBtn.classList.add("bg-rose-100", "text-rose-700");
+        } catch (e) {}
+      }
+
+      if (SpeechRec) {
+        recognition = new SpeechRec();
+        recognition.lang = "es-AR";
+        recognition.interimResults = false;
+
+        if (micBtn) {
+          micBtn.classList.remove("hidden");
+          micBtn.classList.add("inline-flex");
+          micBtn.addEventListener("click", () => {
+            if (isListening) {
+              try { recognition.stop(); } catch (e) {}
+              return;
+            }
+            stopSpeech();
+            startListening();
+          });
+        }
+
+        recognition.onresult = event => {
+          const transcript = event.results[0][0].transcript;
+          if (transcript) {
+            setFloatingBubble("");
+            handleQuestionSubmit(transcript, { fromVoice: true });
+          }
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          if (floatBtn) floatBtn.classList.remove("is-listening");
+          if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-700");
+          if (!isSpeaking) setGotitaSpeaking(false, "Lista para responder");
+        };
+
+        recognition.onerror = () => {
+          isListening = false;
+          if (floatBtn) floatBtn.classList.remove("is-listening");
+          if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-700");
+          if (!isSpeaking) setGotitaSpeaking(false, "Lista para responder");
+        };
+      }
+
+      if (floatBtn) {
+        floatBtn.addEventListener("click", () => {
+          setTab("assistant");
+          stopSpeech();
+
+          const greeting = "Hola ! ¿En qué te ayudo?";
+          setFloatingBubble(greeting);
+
+          const last = chatHistory[chatHistory.length - 1];
+          if (!last || last.summary !== greeting) {
+            chatHistory.push({ role: "bot", summary: greeting, rules: [] });
+            renderChat();
+          }
+
+          const input = document.getElementById("question-input");
+          if (input) input.focus();
+
+          speakText("Hola, ¿en qué te ayudo?", () => {
+            startListening();
+          });
+        });
+      }
 
       const searchInput = document.getElementById("full-search-input");
       const clearSearchBtn = document.getElementById("clear-search-btn");
