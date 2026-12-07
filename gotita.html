@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gotita — Asistente del Natatorio Dormys Houses (CCLM)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @keyframes floatDrop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes speakMouth {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1.15); }
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      100% { transform: scale(1.36); opacity: 0; }
+    }
+    @keyframes listenPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    .gotita-float {
+      animation: floatDrop 3.2s ease-in-out infinite;
+    }
+    .gotita-ripple {
+      opacity: 0;
+      transform-origin: center;
+    }
+    .is-speaking .gotita-ripple {
+      animation: rippleOut 1.4s ease-out infinite;
+    }
+    .is-speaking .gotita-mouth-open {
+      display: block;
+      transform-origin: center 76px;
+      animation: speakMouth 0.28s ease-in-out infinite;
+    }
+    .is-speaking .gotita-mouth-smile {
+      display: none;
+    }
+    .gotita-mouth-open {
+      display: none;
+    }
+    .is-listening .gotita-listen-ring {
+      animation: listenPulse 1.1s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50 via-slate-50 to-cyan-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+
+  <main class="w-full max-w-2xl bg-white border border-sky-100 rounded-3xl shadow-xl overflow-hidden flex flex-col">
+    <!-- Top Gotita Header -->
+    <div class="bg-gradient-to-r from-sky-700 via-cyan-700 to-teal-700 text-white px-5 py-4 flex flex-col items-center text-center relative">
+      <div class="w-full flex items-center justify-between text-xs mb-2">
+        <span class="font-medium text-cyan-100">Dormys Houses · CCLM</span>
+        <div class="flex items-center gap-1.5">
+          <button id="audio-mode-btn" type="button" class="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/15 text-white hover:bg-white/25 transition" title="Cambiar modo de respuesta en audio">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span id="audio-mode-label">Audio: Al hablar</span>
+          </button>
+          <button id="stop-audio-btn" type="button" class="hidden items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-500 text-white hover:bg-rose-600 transition">
+            <i data-lucide="square" class="w-3 h-3"></i>
+            <span>Detener</span>
+          </button>
+          <button id="clear-chat-btn" type="button" class="text-xs font-medium text-cyan-100 hover:text-white px-2 py-1 rounded-lg hover:bg-white/15 transition">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <!-- Clickable Large Gotita Avatar -->
+      <button
+        id="gotita-hero-btn"
+        type="button"
+        aria-label="Tocar a Gotita para hablar"
+        class="group relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/95 shadow-lg hover:scale-105 active:scale-95 transition flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-cyan-200 my-1"
+      >
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="gotitaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="55%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0f766e" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="64" r="48" fill="none" stroke="#bae6fd" stroke-width="3" class="gotita-ripple" />
+          <circle cx="60" cy="64" r="48" fill="none" stroke="#fb7185" stroke-width="3" class="gotita-listen-ring opacity-0" />
+          <g class="gotita-float">
+            <path d="M60 10 C60 10 22 52 22 77 C22 97.5 39 112 60 112 C81 112 98 97.5 98 77 C98 52 60 10 60 10 Z" fill="url(#gotitaGrad)" stroke="#0369a1" stroke-width="2" />
+            <path d="M42 52 C36 61 34 72 36 81" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+            <circle cx="47" cy="69" r="4.8" fill="#0f172a" />
+            <circle cx="73" cy="69" r="4.8" fill="#0f172a" />
+            <circle cx="48.5" cy="67.5" r="1.6" fill="#ffffff" />
+            <circle cx="74.5" cy="67.5" r="1.6" fill="#ffffff" />
+            <ellipse cx="38.5" cy="77" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.7" />
+            <ellipse cx="81.5" cy="77" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.7" />
+            <path d="M50 81 Q60 90 70 81" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" class="gotita-mouth-smile" />
+            <ellipse cx="60" cy="83" rx="7.5" ry="5.8" fill="#0f172a" class="gotita-mouth-open" />
+          </g>
+        </svg>
+      </button>
+
+      <h1 class="text-lg sm:text-xl font-bold mt-2">Gotita · Pileta Dormys Houses</h1>
+      <div class="mt-1 flex items-center gap-2">
+        <span id="gotita-status" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/20 text-white">Tócame para hablar o escribe abajo</span>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div id="chat-messages" class="p-4 sm:p-5 space-y-3.5 h-[42vh] min-h-[240px] max-h-[420px] overflow-y-auto chat-scroll bg-slate-50/70">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Quick Questions -->
+    <div class="px-4 py-3 bg-white border-t border-slate-100">
+      <div id="quick-chips" class="flex flex-wrap gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <form id="ask-form" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex gap-2">
+      <input
+        id="question-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Preguntale a Gotita sobre horarios, aranceles, mate, invitados..."
+        class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+      />
+      <button
+        id="mic-btn"
+        type="button"
+        class="hidden px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl items-center justify-center transition shrink-0"
+        title="Preguntar con tu voz"
+        aria-label="Preguntar con voz"
+      >
+        <i data-lucide="mic" class="w-4 h-4"></i>
+      </button>
+      <button
+        type="submit"
+        class="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-xl flex items-center gap-2 transition shrink-0"
+      >
+        <span>Preguntar</span>
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </main>
+
+  <footer class="mt-3 text-center text-[11px] text-slate-500">
+    Responde exclusivamente según el Reglamento Oficial y la Planilla Temporada 2026–2027.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // BASE DE DATOS OFICIAL: REGLAMENTO (2024) + PLANILLA TEMPORADA 2026-2027
+    // =========================================================================
+    const RULES = [
+      {
+        id: "P1",
+        label: "Planilla 2026–2027 · Horario",
+        title: "Habilitación de temporada y horario",
+        category: "temporada",
+        text: "Habilitación de temporada: desde el sábado 05 de diciembre de 2026 hasta fin de temporada. Horario del natatorio: 08:00 a 20:00 horas.",
+        keywords: ["horario", "horarios", "hora", "horas", "abre", "cierra", "apertura", "cierre", "temporada", "habilitacion", "diciembre", "2026", "2027", "8", "20"]
+      },
+      {
+        id: "P2",
+        label: "Planilla 2026–2027 · Grupo Familiar",
+        title: "Acceso sin cargo para grupo familiar del propietario",
+        category: "temporada",
+        text: "El acceso es sin cargo para el grupo familiar del propietario (cónyuge, hijos, hijos políticos, nietos, padres y/o suegros, hermanos), debiéndose completar el formulario (planilla) con los datos del titular y grupo familiar y entregarlo al Control del Natatorio.",
+        keywords: ["grupo", "familiar", "familia", "gratis", "sin cargo", "cargo", "propietario", "conyuge", "esposa", "esposo", "hijo", "hijos", "politicos", "yerno", "nuera", "nieto", "nietos", "padres", "suegros", "hermanos", "formulario", "planilla", "control"]
+      },
+      {
+        id: "P3",
+        label: "Planilla 2026–2027 · Aranceles (1)",
+        title: "Aranceles para invitados de Propietarios o Inquilinos permanentes (anuales)",
+        category: "temporada",
+        text: "Precios vigentes a partir del 5 de diciembre de 2026 para invitados de Propietarios o Inquilinos permanentes (anuales): Por día de lunes a jueves $20.000; De viernes a domingo y feriados $30.000; Por quincena $214.000; Por mes $388.000; Por temporada $737.000. Menores de 7 años: gratis. La entrada al natatorio debe ser adquirida en la Administración del Club de Campo.",
+        keywords: ["arancel", "aranceles", "precio", "precios", "valor", "costo", "cuanto", "sale", "entrada", "invitado", "invitados", "propietario", "permanente", "anual", "temporada", "mes", "quincena", "dia", "lunes", "jueves", "viernes", "domingo", "feriado", "feriados", "menores", "7", "gratis", "administracion"]
+      },
+      {
+        id: "P4",
+        label: "Planilla 2026–2027 · Aranceles (2)",
+        title: "Aranceles para invitados de Inquilinos de temporada",
+        category: "temporada",
+        text: "Precios vigentes a partir del 5 de diciembre de 2026 para invitados de inquilinos de temporada: Por día de lunes a jueves $24.000; De viernes a domingo $34.000; Por quincena $261.000; Por mes $469.000; Por temporada $944.000. Menores de 7 años: gratis. La entrada al natatorio debe ser adquirida en la Administración del Club de Campo.",
+        keywords: ["arancel", "aranceles", "precio", "precios", "valor", "costo", "cuanto", "sale", "entrada", "invitado", "invitados", "inquilino", "inquilinos", "temporada", "mes", "quincena", "dia", "lunes", "jueves", "viernes", "domingo", "menores", "7", "gratis", "administracion"]
+      },
+      {
+        id: "P5",
+        label: "Planilla 2026–2027 · Inquilinos Temporada (3)",
+        title: "Adicional pileta y grupo familiar para inquilinos de temporada",
+        category: "temporada",
+        text: "A los inquilinos de temporada se les cobra un adicional pileta equivalente al valor de las expensas dormy al día de la fecha por dormy por mes, independientemente del número de personas del grupo familiar, que para este tipo de inquilino comprende cónyuges e hijos solamente.",
+        keywords: ["inquilino", "inquilinos", "temporada", "adicional", "expensas", "dormy", "mes", "grupo", "familiar", "conyuge", "hijos", "solamente", "cobra", "pago"]
+      },
+      {
+        id: "P6",
+        label: "Planilla 2026–2027 · Menores y Condiciones",
+        title: "Menores de 12 años y condiciones obligatorias de acceso",
+        category: "temporada",
+        text: "IMPORTANTE: Los niños menores de 12 años deben concurrir al natatorio acompañados por un adulto. La entrada debe adquirirse en la Administración del Club de Campo. Es condición mantener expensas al día para acceder al natatorio y tener la revisación médica al día para el ingreso.",
+        keywords: ["ninos", "menores", "12", "anos", "adulto", "acompanados", "solo", "expensas", "al dia", "revisacion", "medica", "administracion", "entrada", "condicion"]
+      },
+      {
+        id: "1",
+        label: "Punto 1",
+        title: "Habilitación y mora en expensas",
+        category: "ingreso",
+        text: "Podrán hacer uso de la pileta de natación los socios propietarios, inquilinos e invitados cuya unidad funcional no deberá mantener una mora de mas de 2 meses en sus expensas según lo establece el Reglamento Interno del CCLM.",
+        keywords: ["propietario", "propietarios", "inquilino", "inquilinos", "invitado", "invitados", "socio", "socios", "expensa", "expensas", "mora", "deuda", "meses", "pagar", "pago", "habilitado", "quien", "usar"]
+      },
+      {
+        id: "2",
+        label: "Punto 2",
+        title: "Carnet de natación",
+        category: "ingreso",
+        text: "Los carnets de natación (ó cualquier otro elemento que lo reemplace), en los que constarán los datos del asociado y el control médico del estado sanitario del titular, deberá ser entregado al guardavida para poder ingresar al natatorio.",
+        keywords: ["carnet", "carnets", "credencial", "guardavida", "guardavidas", "entregar", "ingresar", "ingreso", "entrar", "datos", "sanitario", "control"]
+      },
+      {
+        id: "3",
+        label: "Punto 3",
+        title: "Revisación médica obligatoria y vigencia",
+        category: "ingreso",
+        text: "La revisación médica reglamentaria, que es obligatoria para todos los concurrentes, debe ser efectuada por los médicos designados a tal efecto, y será la única que tendrá validez para hacer uso del natatorio. Regirá hasta la finalización del día fijado en el carnet y/ó en la misma certificación de control médico.",
+        keywords: ["revisacion", "revision", "medica", "medico", "medicos", "certificado", "certificacion", "control", "obligatoria", "validez", "vigencia", "dura", "duracion", "vence", "vencimiento", "dia", "particular", "propio"]
+      },
+      {
+        id: "4",
+        label: "Punto 4",
+        title: "Baño higiénico obligatorio al ingresar",
+        category: "higiene",
+        text: "Es obligatorio el baño higiénico antes de entrar al recinto del natatorio, como asimismo previo a la revisación. Sin este requisito queda prohibido entrar al natatorio aunque solamente se pretenda tomar sol.",
+        keywords: ["bano", "ducha", "ducharse", "banarse", "higienico", "obligatorio", "entrar", "tomar sol", "sol", "revisacion", "antes"]
+      },
+      {
+        id: "5",
+        label: "Punto 5",
+        title: "Vestimenta, gorra y remeras",
+        category: "higiene",
+        text: "Vestimenta: los asociados deberán usar vestimenta que no ofenda a la moral y a las buenas costumbres, y en el caso de tener cabello largo, deberán utilizar gorra para bañarse. En el caso de tener remeras al ingresar al agua, deben ser las adecuadas.",
+        keywords: ["vestimenta", "ropa", "malla", "traje", "bano", "cabello", "pelo", "largo", "gorra", "gorro", "remera", "remeras", "agua", "moral", "costumbres"]
+      },
+      {
+        id: "6",
+        label: "Punto 6",
+        title: "Baño higiénico al salir y volver a entrar",
+        category: "higiene",
+        text: "En cada oportunidad que el socio salga del recinto del natatorio, antes de volver a entrar a la misma, deberá realizarse el baño higiénico.",
+        keywords: ["salir", "sale", "volver", "entrar", "bano", "ducha", "ducharse", "higienico", "recinto"]
+      },
+      {
+        id: "7",
+        label: "Punto 7",
+        title: "Sillas y reposeras propias",
+        category: "mesas",
+        text: "Los asociados podrán utilizar en el recinto del natatorio sillas y/o reposeras de su propiedad, no haciéndose responsable la Institución de eventuales deterioros o sustracciones. Cada asociado con carnet de pileta podrá traer hasta una (1) silla y/o reposera.",
+        keywords: ["silla", "sillas", "reposera", "reposeras", "propia", "propiedad", "traer", "llevar", "una", "cantidad", "deterioro", "robo", "sustraccion", "responsable"]
+      },
+      {
+        id: "8",
+        label: "Punto 8",
+        title: "Invitados y aranceles",
+        category: "mesas",
+        text: "Los asociados podrán traer invitados abonando los aranceles correspondientes y deberán conocer y acatar el presente reglamento.",
+        keywords: ["invitado", "invitados", "visita", "visitas", "amigo", "amigos", "familiar", "arancel", "aranceles", "abonar", "pagar", "traer"]
+      },
+      {
+        id: "9",
+        label: "Punto 9",
+        title: "Uso de mesas y reposeras del natatorio",
+        category: "mesas",
+        text: "A cada mesa le corresponde una reposera y, en el caso de que haya desocupadas podrán utilizarse, pero si a una mesa le falta su correspondiente reposera, el que allí concurra puede solicitarla.",
+        keywords: ["mesa", "mesas", "reposera", "reposeras", "desocupada", "solicitar", "pedir", "corresponde"]
+      },
+      {
+        id: "10.a",
+        label: "Punto 10.a",
+        title: "Prohibición de cosméticos, cremas y bronceadores",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: El uso de cosméticos, cremas, bronceadores, exceptuando las pantallas solares.",
+        keywords: ["cosmetico", "cosmeticos", "crema", "cremas", "bronceador", "bronceadores", "pantalla", "pantallas", "solar", "solares", "protector", "bloqueador"]
+      },
+      {
+        id: "10.b",
+        label: "Punto 10.b",
+        title: "Prohibición de juegos, pelotas, correr y luchar",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: No se permitirán juegos de mano, con pelotas y otros objetos, correr, luchar, etc, así como hacer demostraciones o gestos que se encuentren reñidos con la moral y las buenas costumbres.",
+        keywords: ["juego", "juegos", "mano", "pelota", "pelotas", "jugar", "correr", "luchar", "saltar", "tirarse", "gestos", "moral"]
+      },
+      {
+        id: "10.c",
+        label: "Punto 10.c",
+        title: "Afecciones en la piel, vendajes o heridas",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: El socio de cualquier categoría, que aún teniendo aprobada la revisación médica, presente granos, erupciones en la piel, curaciones, vendajes, heridas, etc, no podrá hacer uso del natatorio.",
+        keywords: ["grano", "granos", "erupcion", "erupciones", "piel", "curacion", "curaciones", "vendaje", "vendajes", "venda", "herida", "heridas", "lastimadura", "corte"]
+      },
+      {
+        id: "10.d",
+        label: "Punto 10.d",
+        title: "Fumar, bebidas, alimentos, agua y mate",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: Queda prohibido fumar, tomar bebidas o cualquier clase de alimentos dentro del recinto de la pileta de natación, excepto agua mineral en envase plástico y mate teniendo especial cuidado en apoyar el termo contra el cerco perimetral.",
+        keywords: ["fumar", "cigarrillo", "tabaco", "bebida", "bebidas", "tomar", "comer", "comida", "alimento", "alimentos", "agua", "mineral", "plastico", "botella", "mate", "termo", "cerco", "perimetral", "gaseosa", "cerveza", "alcohol"]
+      },
+      {
+        id: "10.e",
+        label: "Punto 10.e",
+        title: "Colchones neumáticos, colchonetas y bolsos",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: El uso de colchones neumáticos y las llamadas colchonetas, cualquiera sea su tipo. Asimismo, no se podrá ingresar al recinto del natatorio con bolsos, excepto pequeños bolsos de mano.",
+        keywords: ["colchon", "colchones", "neumatico", "neumaticos", "colchoneta", "colchonetas", "inflable", "inflables", "flotador", "bolso", "bolsos", "mochila", "cartera", "mano"]
+      },
+      {
+        id: "10.f",
+        label: "Punto 10.f",
+        title: "Equipos de audio y auriculares",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: El uso de equipos de audio, excepto que los mismos sean escuchados mediante auriculares.",
+        keywords: ["audio", "musica", "parlante", "parlantes", "radio", "sonido", "auricular", "auriculares", "escuchar", "ruido"]
+      },
+      {
+        id: "10.g",
+        label: "Punto 10.g",
+        title: "Prohibición de reservar mesas o reposeras",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: No está permitido reservar mesa o reposera dejando toallas o bolsos o elementos personales. Las mesas se ocupan a medida que se ingresa al natatorio.",
+        keywords: ["reservar", "reserva", "mesa", "mesas", "reposera", "reposeras", "toalla", "toallas", "bolso", "elementos", "personales", "guardar", "lugar"]
+      },
+      {
+        id: "10.h",
+        label: "Punto 10.h",
+        title: "Presencia obligatoria del guardavidas",
+        category: "prohibiciones",
+        text: "NO ESTÁ PERMITIDO: Está prohibido ingresar al natatorio si no se encuentra el guardavidas correspondiente.",
+        keywords: ["guardavida", "guardavidas", "banero", "solo", "sin", "presencia", "ingresar", "entrar"]
+      },
+      {
+        id: "11",
+        label: "Punto 11",
+        title: "Sanciones disciplinarias",
+        category: "sanciones",
+        text: "La violación de cualquiera de las presentes disposiciones dará origen a sanciones disciplinarias, tanto para el asociado como para el empleado que las permitiese.",
+        keywords: ["sancion", "sanciones", "disciplinaria", "disciplinarias", "multa", "penalidad", "violacion", "incumplimiento", "empleado", "castigo"]
+      },
+      {
+        id: "12",
+        label: "Punto 12",
+        title: "Autoridad de encargados y guardavidas",
+        category: "sanciones",
+        text: "Los encargados y los guardavidas están autorizados a prohibir la entrada al natatorio a aquellos asociados que no hayan dado cumplimiento a lo especificado en el presente reglamento, produciendo el informe correspondiente, enviándolo a la Secretaría para que la Comisión de Reglamento y Disciplina tome conocimiento y determine lo que corresponda.",
+        keywords: ["encargado", "encargados", "guardavida", "guardavidas", "prohibir", "entrada", "informe", "secretaria", "comision", "reglamento", "disciplina", "autoridad", "echar"]
+      },
+      {
+        id: "13",
+        label: "Punto 13",
+        title: "Obligación de conocimiento y acatamiento",
+        category: "sanciones",
+        text: "Todo usuario del natatorio sin distinción de sexo o edad tiene la obligación de conocer y acatar el presente reglamento aprobado por la Comisión Interna Dormys y bajo ningún concepto podrán alegar desconocimiento del mismo.",
+        keywords: ["usuario", "sexo", "edad", "nino", "ninos", "chicos", "menor", "menores", "obligacion", "conocer", "acatar", "desconocimiento", "comision", "interna", "dormys"]
+      }
+    ];
+
+    const QUICK_QUESTIONS = [
+      "¿A qué hora abre la pileta?",
+      "¿Cuánto sale la entrada de invitados?",
+      "¿Quiénes entran sin cargo en mi grupo familiar?",
+      "¿Pueden ir chicos menores de 12 años solos?",
+      "¿Se puede tomar mate o comer?",
+      "¿Cuánto dura la revisación médica?"
+    ];
+
+    const UNCOVERED_TOPICS = [
+      { terms: ["climatizada", "temperatura", "caliente", "fria", "profundidad", "metros", "largo", "ancho"], topic: "la temperatura del agua o las dimensiones/profundidad de la pileta" },
+      { terms: ["mascota", "mascotas", "perro", "perros", "gato", "gatos", "animal", "animales"], topic: "el ingreso de mascotas o animales" },
+      { terms: ["telefono", "whatsapp", "mail", "correo", "ubicacion", "direccion"], topic: "datos de contacto (teléfono, correo) o ubicación física" }
+    ];
+
+    const STOPWORDS = new Set([
+      "el","la","los","las","un","una","unos","unas","de","del","al","a","en","con","por","para",
+      "y","o","u","que","se","su","sus","si","no","como","cuando","cuanto","donde","cual","quien",
+      "puede","puedo","pueden","esta","estan","es","son","hay","tengo","tiene","tener","hacer",
+      "sobre","entre","ante","bajo","sin","mas","pero","sino","ya","me","te","le","nos","lo",
+      "pileta","natatorio","reglamento","dormys","houses","cclm"
+    ]);
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function tokenize(str) {
+      return normalizeText(str)
+        .split(" ")
+        .filter(w => w.length >= 1 && !STOPWORDS.has(w) && (w.length >= 2 || /^\d+$/.test(w)));
+    }
+
+    const SYNONYMS = {
+      "horario": ["horario", "horarios", "hora", "horas", "abre", "cierra", "apertura", "cierre"],
+      "precio": ["precio", "precios", "arancel", "aranceles", "valor", "costo", "sale", "tarifa", "entrada"],
+      "familia": ["grupo", "familiar", "familia", "conyuge", "esposa", "esposo", "hijos", "nietos", "padres", "suegros", "hermanos", "gratis", "sin cargo"],
+      "chicos": ["ninos", "menores", "chicos", "edad", "12", "7", "adulto", "acompanados"],
+      "mate": ["mate", "termo", "yerba", "cebar"],
+      "comida": ["alimento", "alimentos", "comer", "bebida", "bebidas", "tomar", "gaseosa", "cerveza", "alcohol"],
+      "protector": ["pantalla", "pantallas", "solar", "solares", "bronceador", "crema"],
+      "ducha": ["bano", "higienico", "ducharse", "banarse"],
+      "pelo": ["cabello", "gorra", "largo"],
+      "musica": ["audio", "parlante", "auriculares", "radio", "sonido"],
+      "inflable": ["colchon", "colchones", "neumatico", "colchoneta", "colchonetas"],
+      "mochila": ["bolso", "bolsos", "mano", "cartera"],
+      "deuda": ["mora", "expensas", "expensa", "meses", "al dia"],
+      "medico": ["revisacion", "revision", "medica", "certificado", "carnet", "vigencia", "dura"],
+      "visita": ["invitado", "invitados", "arancel", "aranceles"],
+      "guardar": ["reservar", "toalla", "toallas", "mesa", "reposera"],
+      "banero": ["guardavida", "guardavidas"],
+      "herida": ["heridas", "granos", "erupciones", "vendajes", "curaciones", "piel"]
+    };
+
+    function expandTokens(tokens) {
+      const expanded = new Set(tokens);
+      for (const t of tokens) {
+        for (const [key, group] of Object.entries(SYNONYMS)) {
+          if (t === key || group.some(g => g === t || (t.length >= 3 && (g.startsWith(t) || t.startsWith(g))))) {
+            group.forEach(g => expanded.add(g));
+          }
+        }
+      }
+      return Array.from(expanded);
+    }
+
+    function searchRulesForQuestion(question) {
+      const rawNorm = normalizeText(question);
+      const baseTokens = tokenize(question);
+      const expandedTokens = expandTokens(baseTokens);
+
+      let uncoveredMatch = null;
+      for (const item of UNCOVERED_TOPICS) {
+        if (item.terms.some(term => rawNorm.includes(term))) {
+          uncoveredMatch = item.topic;
+          break;
+        }
+      }
+
+      if (baseTokens.length === 0 && !uncoveredMatch) {
+        return { matches: [], uncovered: null, emptyQuery: true };
+      }
+
+      const scored = RULES.map(rule => {
+        const hayText = normalizeText(rule.title + " " + rule.text);
+        const hayKeys = rule.keywords.map(normalizeText);
+        let score = 0;
+
+        for (const t of baseTokens) {
+          if (hayKeys.some(k => k === t)) score += 5;
+          else if (hayKeys.some(k => k.includes(t) || (t.length >= 3 && t.includes(k)))) score += 3;
+          if (hayText.includes(t)) score += 2.5;
+        }
+
+        for (const et of expandedTokens) {
+          if (!baseTokens.includes(et)) {
+            if (hayKeys.some(k => k === et)) score += 3;
+            if (hayText.includes(et)) score += 1.5;
+          }
+        }
+
+        return { rule, score };
+      }).filter(item => item.score >= 3).sort((a, b) => b.score - a.score);
+
+      if (uncoveredMatch && (scored.length === 0 || scored[0].score < 6)) {
+        return { matches: [], uncovered: uncoveredMatch, emptyQuery: false };
+      }
+
+      return { matches: scored.slice(0, 3).map(s => s.rule), uncovered: null, emptyQuery: false };
+    }
+
+    // =========================================================================
+    // VOZ COLOQUIAL Y ESTADO DE GOTITA
+    // =========================================================================
+    let chatHistory = [];
+    let autoAudioEnabled = false;
+    let isSpeaking = false;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setGotitaState(speaking, customStatus) {
+      isSpeaking = speaking;
+      const heroBtn = document.getElementById("gotita-hero-btn");
+      const statusEl = document.getElementById("gotita-status");
+      const stopBtn = document.getElementById("stop-audio-btn");
+      if (heroBtn) heroBtn.classList.toggle("is-speaking", speaking);
+      if (stopBtn) {
+        stopBtn.classList.toggle("hidden", !speaking);
+        stopBtn.classList.toggle("inline-flex", speaking);
+      }
+      if (statusEl) {
+        statusEl.textContent = customStatus || (speaking ? "Hablando..." : "Tócame para hablar o escribe abajo");
+      }
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      setGotitaState(false);
+    }
+
+    function humanizeForSpeech(raw) {
+      return (raw || "")
+        .replace(/CCLM/g, "el club")
+        .replace(/Planilla 2026–2027\s*·\s*/g, "la planilla de esta temporada, ")
+        .replace(/NO ESTÁ PERMITIDO:\s*/gi, "Ojo que no está permitido ")
+        .replace(/IMPORTANTE:\s*/gi, "Tené en cuenta que ")
+        .replace(/08:00 a 20:00\s*horas/gi, "8 de la mañana a 8 de la noche")
+        .replace(/\(1\)/g, "una")
+        .replace(/y\/ó/gi, "y o")
+        .replace(/s\/\s*/gi, "")
+        .replace(/\$\s*(\d+)\.000/g, "$1 mil pesos")
+        .replace(/\$/g, "pesos ")
+        .replace(/2026–2027/g, "2026 2027")
+        .replace(/[·•–—]/g, ", ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function buildSpeechText(msg) {
+      let text = msg.spokenIntro || msg.summary || "";
+      if (msg.rules && msg.rules.length > 0) {
+        const details = msg.rules.map((r, i) => {
+          const prefix = i === 0 ? "" : "Además, ";
+          return `${prefix}${r.text}`;
+        }).join(" ");
+        text += " " + details;
+      }
+      return humanizeForSpeech(text);
+    }
+
+    function pickNaturalSpanishVoice() {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const esVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("es"));
+      if (!esVoices.length) return null;
+
+      const preferredPatterns = [
+        v => /natural|neural|online/i.test(v.name) && /es-ar|argentin/i.test(v.lang + " " + v.name),
+        v => /google/i.test(v.name) && /es-419|es-us|es-ar|latino/i.test(v.lang + " " + v.name),
+        v => /natural|neural|google/i.test(v.name) && /^es/i.test(v.lang),
+        v => /elena|tomas|paulina|monica|diego|sabina|helena|laura|lucia/i.test(v.name),
+        v => /es-ar/i.test(v.lang),
+        v => /es-419|es-us|es-mx/i.test(v.lang),
+        v => /^es/i.test(v.lang)
+      ];
+
+      for (const test of preferredPatterns) {
+        const match = esVoices.find(test);
+        if (match) return match;
+      }
+      return esVoices[0];
+    }
+
+    function speakText(text, onDone) {
+      try {
+        if (!("speechSynthesis" in window) || !text) {
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+        window.speechSynthesis.cancel();
+
+        const chunks = text
+          .split(/(?<=[.!?])\s+/)
+          .map(c => c.trim())
+          .filter(Boolean);
+
+        if (!chunks.length) {
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+
+        const voice = pickNaturalSpanishVoice();
+        let index = 0;
+
+        function speakNext() {
+          if (index >= chunks.length) {
+            setGotitaState(false);
+            if (typeof onDone === "function") onDone();
+            return;
+          }
+          const utter = new SpeechSynthesisUtterance(chunks[index]);
+          utter.lang = (voice && voice.lang) ? voice.lang : "es-AR";
+          utter.rate = 0.98;
+          utter.pitch = 1.08;
+          if (voice) utter.voice = voice;
+
+          utter.onstart = () => setGotitaState(true);
+          utter.onend = () => {
+            index += 1;
+            speakNext();
+          };
+          utter.onerror = () => {
+            setGotitaState(false);
+            if (typeof onDone === "function") onDone();
+          };
+          window.speechSynthesis.speak(utter);
+        }
+
+        speakNext();
+      } catch (e) {
+        setGotitaState(false);
+        if (typeof onDone === "function") onDone();
+      }
+    }
+
+    function updateAudioModeButton() {
+      const btn = document.getElementById("audio-mode-btn");
+      const label = document.getElementById("audio-mode-label");
+      if (!btn || !label) return;
+      if (autoAudioEnabled) {
+        btn.className = "flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-sky-800 hover:bg-sky-50 transition shadow-sm";
+        label.textContent = "Audio: Siempre";
+      } else {
+        btn.className = "flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/15 text-white hover:bg-white/25 transition";
+        label.textContent = "Audio: Al hablar";
+      }
+    }
+
+    function initWelcomeChat() {
+      chatHistory = [
+        {
+          role: "bot",
+          summary: "Hola ! Soy Gotita! Preguntame....",
+          rules: []
+        }
+      ];
+      renderChat();
+    }
+
+    function handleQuestionSubmit(questionText, options = {}) {
+      const q = questionText.trim();
+      if (!q) return;
+      const fromVoice = Boolean(options.fromVoice);
+
+      chatHistory.push({ role: "user", text: q, fromVoice });
+      const result = searchRulesForQuestion(q);
+
+      if (result.emptyQuery) {
+        chatHistory.push({
+          role: "bot",
+          summary: "Contame un poquito más qué querés saber: por ejemplo horarios, precios de invitados, grupo familiar, mate, expensas o revisación médica.",
+          rules: []
+        });
+      } else if (result.uncovered) {
+        chatHistory.push({
+          role: "bot",
+          notFound: true,
+          summary: `Mmm, ${result.uncovered} no figura ni en el reglamento ni en la planilla de esta temporada. Para confirmarlo, te conviene consultar directo en la Administración del club.`,
+          rules: []
+        });
+      } else if (result.matches.length === 0) {
+        chatHistory.push({
+          role: "bot",
+          notFound: true,
+          summary: "Ese tema puntual no aparece en el reglamento ni en la planilla de esta temporada. Si querés asegurarte, consultalo directo con la Administración o con los encargados de la pile.",
+          rules: []
+        });
+      } else {
+        const refs = result.matches.map(r => r.label).join(", ");
+        chatHistory.push({
+          role: "bot",
+          summary: `¡Dale, te cuento! Según ${refs}, esto es lo que aplica:`,
+          spokenIntro: "¡Dale, te cuento!",
+          rules: result.matches
+        });
+      }
+
+      renderChat();
+      const lastMsg = chatHistory[chatHistory.length - 1];
+      if ((fromVoice || autoAudioEnabled) && lastMsg && lastMsg.role === "bot") {
+        speakText(buildSpeechText(lastMsg));
+      }
+    }
+
+    function renderChat() {
+      const container = document.getElementById("chat-messages");
+      container.innerHTML = chatHistory.map((msg, idx) => {
+        if (msg.role === "user") {
+          const micBadge = msg.fromVoice
+            ? '<i data-lucide="mic" class="w-3.5 h-3.5 inline-block mr-1.5 opacity-85 align-text-bottom"></i>'
+            : "";
+          return `
+            <div class="user-msg-row flex justify-end scroll-mt-3" data-msg-idx="${idx}">
+              <div class="max-w-[85%] bg-sky-700 text-white px-4 py-2.5 rounded-2xl rounded-br-sm text-sm shadow-sm">
+                ${micBadge}${escapeHtml(msg.text)}
+              </div>
+            </div>
+          `;
+        }
+
+        const badgeClass = msg.notFound
+          ? "bg-amber-50 border-amber-200 text-amber-950"
+          : "bg-white border-slate-200 text-slate-800";
+
+        const rulesHtml = (msg.rules || []).map(r => {
+          const isPlanilla = r.category === "temporada";
+          const pillStyle = isPlanilla
+            ? "bg-teal-100 text-teal-800"
+            : "bg-sky-100 text-sky-800";
+
+          return `
+            <div class="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-md ${pillStyle} font-semibold text-xs">${escapeHtml(r.label)}</span>
+                <span class="font-semibold text-slate-900">${escapeHtml(r.title)}</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(r.text)}</p>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[92%] border ${badgeClass} px-4 py-3 rounded-2xl rounded-bl-sm text-sm shadow-sm">
+              <div class="flex items-start justify-between gap-3">
+                <p class="leading-relaxed">${escapeHtml(msg.summary)}</p>
+                <button type="button" data-msg-idx="${idx}" class="speak-msg-btn shrink-0 inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2 py-1 rounded-md transition" title="Escuchar respuesta">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Escuchar</span>
+                </button>
+              </div>
+              ${rulesHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".speak-msg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const msg = chatHistory[Number(btn.dataset.msgIdx)];
+          if (msg) speakText(buildSpeechText(msg));
+        });
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      const userRows = container.querySelectorAll(".user-msg-row");
+      const lastMsg = chatHistory[chatHistory.length - 1];
+      if (userRows.length > 0 && lastMsg && lastMsg.role === "bot") {
+        const lastUserRow = userRows[userRows.length - 1];
+        lastUserRow.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    function renderQuickChips() {
+      const container = document.getElementById("quick-chips");
+      container.innerHTML = QUICK_QUESTIONS.map((q, idx) => `
+        <button
+          type="button"
+          data-q-idx="${idx}"
+          class="quick-chip-btn text-xs bg-slate-100 hover:bg-sky-100 hover:text-sky-800 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 transition"
+        >
+          ${escapeHtml(q)}
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".quick-chip-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const q = QUICK_QUESTIONS[Number(btn.dataset.qIdx)];
+          handleQuestionSubmit(q, { fromVoice: false });
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+
+      document.getElementById("ask-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const input = document.getElementById("question-input");
+        const val = input.value;
+        input.value = "";
+        handleQuestionSubmit(val, { fromVoice: false });
+      });
+
+      document.getElementById("clear-chat-btn").addEventListener("click", () => {
+        stopSpeech();
+        initWelcomeChat();
+      });
+
+      document.getElementById("audio-mode-btn").addEventListener("click", () => {
+        autoAudioEnabled = !autoAudioEnabled;
+        if (!autoAudioEnabled) stopSpeech();
+        updateAudioModeButton();
+      });
+
+      document.getElementById("stop-audio-btn").addEventListener("click", stopSpeech);
+      updateAudioModeButton();
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById("mic-btn");
+      const heroBtn = document.getElementById("gotita-hero-btn");
+      let recognition = null;
+      let isListening = false;
+
+      function startListening() {
+        if (!recognition) {
+          const input = document.getElementById("question-input");
+          if (input) input.focus();
+          return;
+        }
+        if (isListening) return;
+        try {
+          recognition.start();
+          isListening = true;
+          setGotitaState(false, "Escuchando...");
+          if (heroBtn) heroBtn.classList.add("is-listening");
+          if (micBtn) micBtn.classList.add("bg-rose-100", "text-rose-700");
+        } catch (e) {}
+      }
+
+      if (SpeechRec) {
+        recognition = new SpeechRec();
+        recognition.lang = "es-AR";
+        recognition.interimResults = false;
+
+        if (micBtn) {
+          micBtn.classList.remove("hidden");
+          micBtn.classList.add("inline-flex");
+          micBtn.addEventListener("click", () => {
+            if (isListening) {
+              try { recognition.stop(); } catch (e) {}
+              return;
+            }
+            stopSpeech();
+            startListening();
+          });
+        }
+
+        recognition.onresult = event => {
+          const transcript = event.results[0][0].transcript;
+          if (transcript) {
+            handleQuestionSubmit(transcript, { fromVoice: true });
+          }
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          if (heroBtn) heroBtn.classList.remove("is-listening");
+          if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-700");
+          if (!isSpeaking) setGotitaState(false);
+        };
+
+        recognition.onerror = () => {
+          isListening = false;
+          if (heroBtn) heroBtn.classList.remove("is-listening");
+          if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-700");
+          if (!isSpeaking) setGotitaState(false);
+        };
+      }
+
+      if (heroBtn) {
+        heroBtn.addEventListener("click", () => {
+          stopSpeech();
+          const greeting = "Hola ! Soy Gotita!";
+          const last = chatHistory[chatHistory.length - 1];
+          if (!last || last.summary !== greeting) {
+            chatHistory.push({ role: "bot", summary: greeting, rules: [] });
+            renderChat();
+          }
+          const input = document.getElementById("question-input");
+          if (input) input.focus({ preventScroll: true });
+
+          speakText("Hola, soy Gotita", () => {
+            startListening();
+          });
+        });
+      }
+
+      initWelcomeChat();
+      renderQuickChips();
+    });
+  </script>
+</body>
+</html>
